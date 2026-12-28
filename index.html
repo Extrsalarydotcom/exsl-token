@@ -34,12 +34,69 @@
       line-height: 1.65;
     }
 
+    /* Live Scrolling Market Ticker Bar */
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: #03050a;
+      border-bottom: 1px solid #1e293b;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 101;
+    }
+    .live-badge {
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      margin-left: 12px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+      z-index: 2;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    }
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: tickerScroll 28s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 24px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .t-up { color: #22c55e; }
+    .t-down { color: #ef4444; }
+    .t-exsl {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 2px 10px;
+      border-radius: 999px;
+      color: #22c55e;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     /* Sticky Navbar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(6, 9, 19, 0.85);
+      background: rgba(6, 9, 19, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
       padding: 14px 24px;
@@ -64,7 +121,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
     .nav-links a {
@@ -263,6 +320,117 @@
     .feature-card h3 { margin: 0 0 8px; font-size: 17px; color: #ffffff; }
     .feature-card p { margin: 0; font-size: 14px; color: var(--text-muted); }
 
+    /* Live News & New Launches Hub */
+    .news-hub {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .hub-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .hub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .hub-header h3 {
+      margin: 0;
+      font-size: 17px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bnb-pill {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .trending-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: rgba(6, 9, 19, 0.6);
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .trending-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .trending-left img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+    }
+    .coin-name { font-weight: 600; font-size: 14px; color: #f8fafc; }
+    .coin-sym { font-size: 12px; color: var(--text-muted); text-transform: uppercase; }
+    .rank-tag {
+      font-size: 11px;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green-bright);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .news-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .news-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .news-item a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      display: block;
+      line-height: 1.45;
+      transition: color 0.2s;
+    }
+    .news-item a:hover { color: var(--green-bright); }
+    .news-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .binance-btn {
+      margin-top: auto;
+      padding-top: 14px;
+      text-align: center;
+    }
+    .binance-btn a {
+      display: inline-block;
+      width: 100%;
+      padding: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .binance-btn a:hover { background: rgba(245, 158, 11, 0.22); }
+
     /* Tokenomics Visual + Table */
     .tokenomics-box {
       background: var(--bg-card);
@@ -333,6 +501,26 @@
 </head>
 <body>
 
+  <!-- Top Scrolling Market Ticker -->
+  <div class="ticker-wrap">
+    <span class="live-badge">LIVE MARKETS</span>
+    <div class="ticker-track" id="marketTicker">
+      <div class="ticker-item t-exsl">🚀 $EXSL (ExtrasalaryDotcom) • Fair Launch Soon</div>
+      <div class="ticker-item">BTC/USD: <span id="btc-price">Loading...</span></div>
+      <div class="ticker-item">BNB/USD: <span id="bnb-price">Loading...</span></div>
+      <div class="ticker-item">ETH/USD: <span id="eth-price">Loading...</span></div>
+      <div class="ticker-item">SOL/USD: <span id="sol-price">Loading...</span></div>
+      <div class="ticker-item">📊 Daily SMC &amp; Price Action Live @ 5:00 PM IST</div>
+      <!-- Duplicate for seamless infinite loop -->
+      <div class="ticker-item t-exsl">🚀 $EXSL (ExtrasalaryDotcom) • Fair Launch Soon</div>
+      <div class="ticker-item">BTC/USD: <span class="btc-dup">Loading...</span></div>
+      <div class="ticker-item">BNB/USD: <span class="bnb-dup">Loading...</span></div>
+      <div class="ticker-item">ETH/USD: <span class="eth-dup">Loading...</span></div>
+      <div class="ticker-item">SOL/USD: <span class="sol-dup">Loading...</span></div>
+      <div class="ticker-item">📊 Daily SMC &amp; Price Action Live @ 5:00 PM IST</div>
+    </div>
+  </div>
+
   <!-- Top Navigation -->
   <nav class="navbar">
     <div class="nav-inner">
@@ -342,6 +530,7 @@
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#utility">Utility</a>
+        <a href="#live-news">New Coins &amp; News</a>
         <a href="#tokenomics">Tokenomics</a>
         <a href="#roadmap">Roadmap</a>
         <button class="lang-btn" onclick="toggleLang()" id="langToggle">हिंदी में पढ़ें</button>
@@ -437,6 +626,39 @@
         <h3 class="hi-text">कम्युनिटी लीडरबोर्ड</h3>
         <p class="en-text">Monthly bonus allocations for top contributors sharing disciplined setups on Telegram and X.</p>
         <p class="hi-text">टेलीग्राम और X (@extrasalarydotcom) पर सक्रिय सदस्यों के लिए हर महीने विशेष बोनस।</p>
+      </div>
+    </div>
+
+    <!-- Live New Coin Launches & Binance / Crypto News Hub -->
+    <h2 class="section-title en-text" id="live-news">Live New Coin Launches &amp; Exchange News</h2>
+    <h2 class="section-title hi-text">नए कॉइन लॉन्च और बाइनेंस क्रिप्टो न्यूज़</h2>
+    <div class="news-hub">
+      <!-- Left Panel: Live Trending & Newly Discussed Coins -->
+      <div class="hub-panel">
+        <div class="hub-header">
+          <h3>🔥 Trending &amp; Hot Coins</h3>
+          <span class="bnb-pill">LIVE RADAR</span>
+        </div>
+        <div id="trending-coins-list">
+          <p style="color: var(--text-muted); font-size: 13px;">Loading live market movers...</p>
+        </div>
+        <div class="binance-btn">
+          <a href="https://www.binance.com/en/markets/newListing" target="_blank">Check Official Binance New Listings ↗</a>
+        </div>
+      </div>
+
+      <!-- Right Panel: Live Crypto & Binance Headlines -->
+      <div class="hub-panel">
+        <div class="hub-header">
+          <h3>📰 Latest Binance &amp; Crypto News</h3>
+          <span class="bnb-pill" style="background: rgba(34,197,94,0.15); color: #22c55e; border-color: rgba(34,197,94,0.4);">AUTO-UPDATED</span>
+        </div>
+        <div id="crypto-news-list">
+          <p style="color: var(--text-muted); font-size: 13px;">Loading latest exchange announcements &amp; news...</p>
+        </div>
+        <div class="binance-btn">
+          <a href="https://www.binance.com/en/support/announcement/new-cryptocurrency-listing?c=48" target="_blank">View Binance Listing Announcements ↗</a>
+        </div>
       </div>
     </div>
 
@@ -545,6 +767,7 @@
   </div>
 
   <script>
+    // Language Toggle
     let isHindi = false;
     function toggleLang() {
       isHindi = !isHindi;
@@ -552,6 +775,88 @@
       document.querySelectorAll('.hi-text').forEach(el => el.style.display = isHindi ? 'block' : 'none');
       document.getElementById('langToggle').innerText = isHindi ? 'Read in English' : 'हिंदी में पढ़ें';
     }
+
+    // 1. Live Ticker Prices (CoinGecko)
+    async function updateTickerPrices() {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,binancecoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true');
+        const data = await res.json();
+
+        const formatCoin = (coin) => {
+          const price = coin.usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          const change = coin.usd_24h_change.toFixed(2);
+          const cls = change >= 0 ? 't-up' : 't-down';
+          const arrow = change >= 0 ? '▲' : '▼';
+          return `$${price} <span class="${cls}">(${arrow} ${Math.abs(change)}%)</span>`;
+        };
+
+        document.getElementById('btc-price').innerHTML = formatCoin(data.bitcoin);
+        document.querySelector('.btc-dup').innerHTML = formatCoin(data.bitcoin);
+        document.getElementById('bnb-price').innerHTML = formatCoin(data.binancecoin);
+        document.querySelector('.bnb-dup').innerHTML = formatCoin(data.binancecoin);
+        document.getElementById('eth-price').innerHTML = formatCoin(data.ethereum);
+        document.querySelector('.eth-dup').innerHTML = formatCoin(data.ethereum);
+        document.getElementById('sol-price').innerHTML = formatCoin(data.solana);
+        document.querySelector('.sol-dup').innerHTML = formatCoin(data.solana);
+      } catch (e) {}
+    }
+
+    // 2. Live Trending & Newly Launched Coins Radar (CoinGecko Trending)
+    async function loadTrendingCoins() {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/search/trending');
+        const data = await res.json();
+        const coins = data.coins.slice(0, 5);
+        const container = document.getElementById('trending-coins-list');
+        container.innerHTML = coins.map(c => {
+          const item = c.item;
+          const rank = item.market_cap_rank ? `Rank #${item.market_cap_rank}` : 'New / Hot';
+          return `
+            <div class="trending-item">
+              <div class="trending-left">
+                <img src="${item.small}" alt="${item.name}">
+                <div>
+                  <div class="coin-name">${item.name}</div>
+                  <div class="coin-sym">${item.symbol}</div>
+                </div>
+              </div>
+              <span class="rank-tag">${rank}</span>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        document.getElementById('trending-coins-list').innerHTML = '<p style="color:#94a3b8;font-size:13px;">Check live listings directly via the button below.</p>';
+      }
+    }
+
+    // 3. Live Crypto & Binance News Feed (CryptoCompare Public API)
+    async function loadCryptoNews() {
+      try {
+        const res = await fetch('https://min-api.cryptocompare.com/data/v2/news/?lang=EN');
+        const data = await res.json();
+        const articles = data.Data.slice(0, 4);
+        const newsContainer = document.getElementById('crypto-news-list');
+        newsContainer.innerHTML = articles.map(art => {
+          const date = new Date(art.published_on * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          return `
+            <div class="news-item">
+              <a href="${art.url}" target="_blank" rel="noopener">${art.title}</a>
+              <div class="news-meta">
+                <span>Source: ${art.source_info.name}</span>
+                <span>${date}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        document.getElementById('crypto-news-list').innerHTML = '<p style="color:#94a3b8;font-size:13px;">Click below to view the latest Binance new coin listings.</p>';
+      }
+    }
+
+    updateTickerPrices();
+    loadTrendingCoins();
+    loadCryptoNews();
+    setInterval(updateTickerPrices, 60000);
   </script>
 
 </body>
