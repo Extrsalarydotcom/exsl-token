@@ -12,20 +12,17 @@
       --bg-card: #0f1626;
       --bg-card-hover: #141d33;
       --border-color: #1e293b;
-      --green: #10b981;
       --green-bright: #22c55e;
       --red: #ef4444;
       --gold: #f59e0b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
     }
-
     * { box-sizing: border-box; scroll-behavior: smooth; }
-
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-main);
-      background-image: 
+      background-image:
         radial-gradient(circle at 15% 15%, rgba(34, 197, 94, 0.08), transparent 35%),
         radial-gradient(circle at 85% 25%, rgba(239, 68, 68, 0.07), transparent 35%);
       color: var(--text-main);
@@ -34,7 +31,7 @@
       line-height: 1.65;
     }
 
-    /* Live Scrolling Market Ticker Bar */
+    /* Live Scrolling Ticker */
     .ticker-wrap {
       width: 100%;
       overflow: hidden;
@@ -48,16 +45,14 @@
     }
     .live-badge {
       background: #ef4444;
-      color: #ffffff;
+      color: #fff;
       font-size: 11px;
       font-weight: 800;
       padding: 3px 10px;
       margin-left: 12px;
       border-radius: 4px;
-      letter-spacing: 0.5px;
       flex-shrink: 0;
       z-index: 2;
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
     }
     .ticker-track {
       display: flex;
@@ -83,18 +78,17 @@
       border-radius: 999px;
       color: #22c55e;
     }
-
     @keyframes tickerScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* Sticky Navbar */
+    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(6, 9, 19, 0.88);
+      background: rgba(6, 9, 19, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
       padding: 14px 24px;
@@ -108,29 +102,12 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .logo {
-      font-size: 20px;
-      font-weight: 800;
-      text-decoration: none;
-      letter-spacing: -0.5px;
-    }
+    .logo { font-size: 20px; font-weight: 800; text-decoration: none; }
     .brand-green { color: var(--green-bright); }
     .brand-red { color: var(--red); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
-      transition: color 0.2s;
-      cursor: pointer;
-    }
-    .nav-links a:hover { color: #ffffff; }
+    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 13.5px; font-weight: 500; cursor: pointer; }
+    .nav-links a:hover { color: #fff; }
     .lang-btn {
       background: #1e293b;
       color: #fbbf24;
@@ -140,25 +117,17 @@
       cursor: pointer;
       font-size: 12px;
       font-weight: 600;
-      transition: all 0.2s;
-    }
-    .lang-btn:hover { background: #334155; }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 30px 20px 60px;
     }
 
-    /* Hero Section */
+    .container { max-width: 1080px; margin: 0 auto; padding: 30px 20px 60px; }
+
+    /* Hero */
     .hero {
       text-align: center;
-      padding: 55px 25px;
-      background: linear-gradient(180deg, rgba(15, 22, 38, 0.9) 0%, rgba(6, 9, 19, 0.95) 100%);
+      padding: 50px 24px;
+      background: linear-gradient(180deg, rgba(15, 22, 38, 0.92), rgba(6, 9, 19, 0.96));
       border: 1px solid var(--border-color);
       border-radius: 24px;
-      position: relative;
-      overflow: hidden;
       margin-bottom: 28px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.5);
     }
@@ -175,25 +144,9 @@
       font-weight: 600;
       margin-bottom: 18px;
     }
-    .dot {
-      width: 8px;
-      height: 8px;
-      background: #fbbf24;
-      border-radius: 50%;
-      box-shadow: 0 0 8px #fbbf24;
-    }
-    .hero h1 {
-      font-size: clamp(28px, 5vw, 44px);
-      font-weight: 800;
-      margin: 0 0 14px;
-      letter-spacing: -0.8px;
-    }
-    .hero-sub {
-      color: var(--text-muted);
-      font-size: 17px;
-      max-width: 650px;
-      margin: 0 auto 28px;
-    }
+    .dot { width: 8px; height: 8px; background: #fbbf24; border-radius: 50%; }
+    .hero h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; margin: 0 0 14px; }
+    .hero-sub { color: var(--text-muted); font-size: 16.5px; max-width: 650px; margin: 0 auto 26px; }
     .ca-box {
       display: inline-flex;
       align-items: center;
@@ -204,395 +157,105 @@
       border-radius: 12px;
       font-size: 13px;
       color: #cbd5e1;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       flex-wrap: wrap;
       justify-content: center;
     }
-    .ca-tag {
-      background: rgba(34, 197, 94, 0.15);
-      color: var(--green-bright);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 11px;
-    }
-    .btn-group {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      text-decoration: none;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      transition: transform 0.15s, box-shadow 0.2s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: linear-gradient(135deg, #16a34a, #15803d);
-      color: #ffffff;
-      border: 1px solid #22c55e;
-      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.3);
-    }
-    .btn-secondary {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #334155;
-    }
+    .ca-tag { background: rgba(34, 197, 94, 0.15); color: var(--green-bright); padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; }
+    .btn-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn { text-decoration: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; }
+    .btn-primary { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; border: 1px solid #22c55e; }
+    .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
 
-    /* Quick Metrics Strip */
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-    .metric-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 18px 20px;
-      border-radius: 14px;
-      text-align: center;
-    }
-    .metric-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; }
-    .metric-val { font-size: 20px; font-weight: 700; margin-top: 6px; color: #ffffff; }
+    /* Metrics */
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .metric-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 18px; border-radius: 14px; text-align: center; }
+    .metric-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; }
+    .metric-val { font-size: 20px; font-weight: 700; margin-top: 6px; }
 
-    /* Section Headings */
-    .section-title {
-      font-size: 24px;
-      font-weight: 700;
-      margin: 40px 0 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-title::before {
-      content: "";
-      width: 5px;
-      height: 24px;
-      background: var(--green-bright);
-      border-radius: 4px;
-    }
-
-    /* About Box */
-    .about-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 26px;
-      border-radius: 16px;
-      color: #cbd5e1;
-      font-size: 15px;
-    }
-
-    /* 2x2 Utility Grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 22px;
-      border-radius: 16px;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .feature-card:hover {
-      border-color: #334155;
-      background: var(--bg-card-hover);
-    }
-    .icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(34, 197, 94, 0.12);
-      color: var(--green-bright);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      margin-bottom: 14px;
-    }
-    .feature-card h3 { margin: 0 0 8px; font-size: 17px; color: #ffffff; }
+    /* Sections */
+    .section-title { font-size: 23px; font-weight: 700; margin: 40px 0 18px; display: flex; align-items: center; gap: 10px; }
+    .section-title::before { content: ""; width: 5px; height: 22px; background: var(--green-bright); border-radius: 4px; }
+    .about-card, .tokenomics-box { background: var(--bg-card); border: 1px solid var(--border-color); padding: 24px; border-radius: 16px; color: #cbd5e1; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .feature-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 22px; border-radius: 16px; }
+    .icon-box { width: 40px; height: 40px; border-radius: 10px; background: rgba(34, 197, 94, 0.12); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 12px; }
+    .feature-card h3 { margin: 0 0 8px; font-size: 17px; color: #fff; }
     .feature-card p { margin: 0; font-size: 14px; color: var(--text-muted); }
 
-    /* Live News & New Launches Hub */
-    .news-hub {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
-    }
-    .hub-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-    }
-    .hub-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .hub-header h3 {
-      margin: 0;
-      font-size: 17px;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .bnb-pill {
-      background: rgba(245, 158, 11, 0.15);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .trending-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      background: rgba(6, 9, 19, 0.6);
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      margin-bottom: 10px;
-    }
-    .trending-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .trending-left img {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-    }
-    .coin-name { font-weight: 600; font-size: 14px; color: #f8fafc; }
+    /* News & Trending Hub */
+    .news-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .hub-panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; }
+    .hub-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+    .hub-header h3 { margin: 0; font-size: 16.5px; }
+    .bnb-pill { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .trending-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: rgba(6, 9, 19, 0.6); border: 1px solid #1e293b; border-radius: 10px; margin-bottom: 10px; }
+    .trending-left { display: flex; align-items: center; gap: 10px; }
+    .trending-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .coin-name { font-weight: 600; font-size: 14px; }
     .coin-sym { font-size: 12px; color: var(--text-muted); text-transform: uppercase; }
-    .rank-tag {
-      font-size: 11px;
-      background: rgba(34, 197, 94, 0.15);
-      color: var(--green-bright);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-    .news-item {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .news-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .news-item a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      display: block;
-      line-height: 1.45;
-      transition: color 0.2s;
-    }
+    .rank-tag { font-size: 11px; background: rgba(34, 197, 94, 0.15); color: var(--green-bright); padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+    .news-item { padding: 11px 0; border-bottom: 1px solid var(--border-color); }
+    .news-item:last-child { border-bottom: none; }
+    .news-item a { color: #e2e8f0; text-decoration: none; font-size: 13.5px; font-weight: 600; display: block; line-height: 1.45; }
     .news-item a:hover { color: var(--green-bright); }
-    .news-meta {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 5px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .binance-btn {
-      margin-top: auto;
-      padding-top: 14px;
-      text-align: center;
-    }
-    .binance-btn a {
-      display: inline-block;
-      width: 100%;
-      padding: 10px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fbbf24;
-      text-decoration: none;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-    .binance-btn a:hover { background: rgba(245, 158, 11, 0.22); }
+    .news-meta { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; display: flex; justify-content: space-between; }
+    .binance-btn { margin-top: auto; padding-top: 14px; }
+    .binance-btn a { display: block; text-align: center; padding: 10px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); color: #fbbf24; text-decoration: none; border-radius: 10px; font-size: 13px; font-weight: 600; }
 
-    /* Tokenomics Visual + Table */
-    .tokenomics-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 24px;
-      border-radius: 16px;
-    }
-    .progress-bar {
-      display: flex;
-      height: 14px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 22px;
-      background: #060913;
-    }
+    /* Tokenomics */
+    .progress-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin-bottom: 20px; background: #060913; }
     .bar-1 { width: 55%; background: #22c55e; }
     .bar-2 { width: 20%; background: #3b82f6; }
     .bar-3 { width: 15%; background: #f59e0b; }
     .bar-4 { width: 10%; background: #ef4444; }
-
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 13px 12px; border-bottom: 1px solid var(--border-color); text-align: left; }
-    th { color: var(--text-muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    th, td { padding: 12px; border-bottom: 1px solid var(--border-color); text-align: left; }
+    th { color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
     .dot-ind { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
 
     /* Roadmap */
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-    .phase-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 22px;
-      border-radius: 16px;
-      border-top: 3px solid var(--green-bright);
-    }
+    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .phase-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 22px; border-radius: 16px; border-top: 3px solid var(--green-bright); }
     .phase-tag { font-size: 12px; font-weight: 700; color: var(--green-bright); text-transform: uppercase; }
     .phase-card h3 { margin: 6px 0 12px; font-size: 17px; }
     .phase-card ul { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 14px; }
     .phase-card li { margin-bottom: 6px; }
 
-    /* Short Inline Disclaimer */
-    .disclaimer {
-      margin-top: 40px;
-      background: rgba(239, 68, 68, 0.06);
-      border: 1px solid rgba(239, 68, 68, 0.25);
-      color: #fca5a5;
-      padding: 18px 22px;
-      border-radius: 14px;
-      font-size: 12.5px;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border-color);
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-    .social-links { margin-top: 12px; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
-    .social-links a, .policy-links button {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-weight: 500;
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 13.5px;
-      cursor: pointer;
-      padding: 0;
-    }
+    /* Disclaimer & Footer */
+    .disclaimer { margin-top: 38px; background: rgba(239, 68, 68, 0.06); border: 1px solid rgba(239, 68, 68, 0.25); color: #fca5a5; padding: 18px 22px; border-radius: 14px; font-size: 12.5px; }
+    footer { text-align: center; margin-top: 38px; padding-top: 24px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 14px; }
+    .social-links, .policy-links { margin-top: 12px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .social-links a, .policy-links button { color: #cbd5e1; text-decoration: none; font-weight: 500; background: none; border: none; font-family: inherit; font-size: 13.5px; cursor: pointer; padding: 0; }
     .social-links a:hover, .policy-links button:hover { color: var(--green-bright); }
-    .policy-links {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed #1e293b;
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    .policy-links { padding-top: 14px; border-top: 1px dashed #1e293b; }
 
-    /* All-in-One Policy Modal Overlay */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 5, 10, 0.85);
-      backdrop-filter: blur(8px);
-      z-index: 999;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-box {
-      background: #0f1626;
-      border: 1px solid #334155;
-      border-radius: 18px;
-      max-width: 760px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 28px 30px;
-      position: relative;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.7);
-    }
-    .modal-close {
-      position: sticky;
-      top: 0;
-      float: right;
-      background: #1e293b;
-      color: #ffffff;
-      border: 1px solid #475569;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .modal-close:hover { background: #ef4444; border-color: #ef4444; }
-    .modal-content h2 { margin-top: 0; color: #ffffff; font-size: 22px; }
-    .modal-content h3 { color: #22c55e; font-size: 16px; margin: 18px 0 6px; }
-    .modal-content p, .modal-content li { color: #cbd5e1; font-size: 14.5px; line-height: 1.7; }
-    .modal-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #1e293b;
-    }
-    .m-tab {
-      background: #1e293b;
-      color: #cbd5e1;
-      border: 1px solid #334155;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    /* All-in-One Popup Modal */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(3, 5, 10, 0.85); backdrop-filter: blur(8px); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+    .modal-box { background: #0f1626; border: 1px solid #334155; border-radius: 18px; max-width: 750px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 26px; position: relative; }
+    .modal-close { float: right; background: #1e293b; color: #fff; border: 1px solid #475569; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .modal-close:hover { background: #ef4444; }
+    .modal-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #1e293b; }
+    .m-tab { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .m-tab.active { background: #22c55e; color: #052e16; border-color: #22c55e; }
-
+    .modal-content h2 { margin-top: 0; color: #fff; font-size: 21px; }
+    .modal-content h3 { color: #22c55e; font-size: 15.5px; margin: 16px 0 6px; }
+    .modal-content p, .modal-content li { color: #cbd5e1; font-size: 14px; line-height: 1.7; }
     .hi-text { display: none; }
   </style>
 </head>
 <body>
 
-  <!-- Top Scrolling Market Ticker -->
+  <!-- Live Scrolling Market Ticker -->
   <div class="ticker-wrap">
     <span class="live-badge">LIVE MARKETS</span>
-    <div class="ticker-track" id="marketTicker">
+    <div class="ticker-track">
       <div class="ticker-item t-exsl">🚀 $EXSL (ExtrasalaryDotcom) • Fair Launch Soon</div>
       <div class="ticker-item">BTC/USD: <span id="btc-price">Loading...</span></div>
       <div class="ticker-item">BNB/USD: <span id="bnb-price">Loading...</span></div>
       <div class="ticker-item">ETH/USD: <span id="eth-price">Loading...</span></div>
       <div class="ticker-item">SOL/USD: <span id="sol-price">Loading...</span></div>
       <div class="ticker-item">📊 Daily SMC &amp; Price Action Live @ 5:00 PM IST</div>
-      <!-- Duplicate for seamless loop -->
       <div class="ticker-item t-exsl">🚀 $EXSL (ExtrasalaryDotcom) • Fair Launch Soon</div>
       <div class="ticker-item">BTC/USD: <span class="btc-dup">Loading...</span></div>
       <div class="ticker-item">BNB/USD: <span class="bnb-dup">Loading...</span></div>
@@ -602,12 +265,10 @@
     </div>
   </div>
 
-  <!-- Top Navigation -->
+  <!-- Navbar -->
   <nav class="navbar">
     <div class="nav-inner">
-      <a href="#" class="logo">
-        <span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span>
-      </a>
+      <a href="#" class="logo"><span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span></a>
       <div class="nav-links">
         <a onclick="openPolicy('about')">About</a>
         <a href="#utility">Utility</a>
@@ -620,124 +281,81 @@
   </nav>
 
   <div class="container">
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero">
       <div class="pill"><span class="dot"></span> BNB Smart Chain (BEP-20) • Upcoming Fair Launch</div>
-      <h1>
-        <span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span> ($EXSL)
-      </h1>
-      <p class="hero-sub en-text">
-        The official community reward and utility token powering traders, live Price Action &amp; SMC learners, and digital tools across the <strong>exsalary.com</strong> ecosystem.
-      </p>
-      <p class="hero-sub hi-text">
-        <strong>www.exsalary.com</strong> और <strong>@extrasalarydotcom</strong> कम्युनिटी के ट्रेडर्स और लाइव प्राइस एक्शन व SMC लर्नर्स के लिए आधिकारिक रिवॉर्ड और यूटिलिटी टोकन।
-      </p>
-
+      <h1><span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span> ($EXSL)</h1>
+      <p class="hero-sub en-text">The official community reward and utility token powering traders, live Price Action &amp; SMC learners, and digital tools across the <strong>exsalary.com</strong> ecosystem.</p>
+      <p class="hero-sub hi-text"><strong>www.exsalary.com</strong> और <strong>@extrasalarydotcom</strong> कम्युनिटी के ट्रेडर्स और लाइव प्राइस एक्शन व SMC लर्नर्स के लिए आधिकारिक रिवॉर्ड और यूटिलिटी टोकन।</p>
       <div class="ca-box">
         <span class="ca-tag">CONTRACT (BEP-20)</span>
         <span>Official Contract Address will be published exclusively here at launch</span>
       </div>
-
       <div class="btn-group">
         <a href="https://www.exsalary.com" target="_blank" class="btn btn-primary">Visit exsalary.com ↗</a>
         <a href="https://extrasalarydotcom.github.io/Extrasalary-store/" target="_blank" class="btn btn-secondary">Explore Digital Store</a>
       </div>
     </section>
 
-    <!-- Key Metrics -->
+    <!-- Metrics -->
     <div class="metrics">
-      <div class="metric-card">
-        <div class="metric-label">Token Symbol</div>
-        <div class="metric-val" style="color: var(--green-bright);">$EXSL</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Total Supply</div>
-        <div class="metric-val">100,000,000</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Network</div>
-        <div class="metric-val" style="color: #fbbf24;">BNB Chain</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Liquidity Lock</div>
-        <div class="metric-val">12 Months</div>
-      </div>
+      <div class="metric-card"><div class="metric-label">Token Symbol</div><div class="metric-val" style="color:var(--green-bright);">$EXSL</div></div>
+      <div class="metric-card"><div class="metric-label">Total Supply</div><div class="metric-val">100,000,000</div></div>
+      <div class="metric-card"><div class="metric-label">Network</div><div class="metric-val" style="color:#fbbf24;">BNB Chain</div></div>
+      <div class="metric-card"><div class="metric-label">Liquidity Lock</div><div class="metric-val">12 Months</div></div>
     </div>
 
-    <!-- About Section -->
+    <!-- About -->
     <h2 class="section-title en-text" id="about">About $EXSL Ecosystem</h2>
     <h2 class="section-title hi-text">$EXSL इकोसिस्टम क्या है?</h2>
     <div class="about-card">
-      <p class="en-text" style="margin:0;">
-        <strong>$EXSL</strong> bridges financial education with Web3 community engagement. Built for the <strong>@extrasalarydotcom</strong> community, it rewards active participation during daily Gold, BTC, and Forex live streams while giving holders practical benefits across our trading calculators, eBooks, and swing screeners.
-      </p>
-      <p class="hi-text" style="margin:0;">
-        <strong>$EXSL</strong> ट्रेडिंग शिक्षा और कम्युनिटी को एक साथ जोड़ने वाला यूटिलिटी टोकन है। यह रोज़ाना Gold, BTC और Forex की लाइव स्ट्रीम में भाग लेने वाले सदस्यों को इनाम देने और हमारे डिजिटल टूल्स व ई-बुक्स पर विशेष लाभ देने के लिए बनाया गया है।
-      </p>
+      <p class="en-text" style="margin:0;"><strong>$EXSL</strong> bridges financial education with Web3 community engagement. Built for the <strong>@extrasalarydotcom</strong> community, it rewards active participation during daily Gold, BTC, and Forex live streams while giving holders practical benefits across our trading calculators, eBooks, and swing screeners.</p>
+      <p class="hi-text" style="margin:0;"><strong>$EXSL</strong> ट्रेडिंग शिक्षा और कम्युनिटी को एक साथ जोड़ने वाला यूटिलिटी टोकन है। यह रोज़ाना Gold, BTC और Forex की लाइव स्ट्रीम में भाग लेने वाले सदस्यों को इनाम देने और हमारे डिजिटल टूल्स व ई-बुक्स पर विशेष लाभ देने के लिए बनाया गया है।</p>
     </div>
 
-    <!-- Utility Grid -->
+    <!-- Utility -->
     <h2 class="section-title en-text" id="utility">Real Ecosystem Utility</h2>
     <h2 class="section-title hi-text">$EXSL के असली उपयोग</h2>
     <div class="grid-2">
       <div class="feature-card">
         <div class="icon-box">📊</div>
-        <h3 class="en-text">Live Stream SMC Challenges</h3>
-        <h3 class="hi-text">लाइव स्ट्रीम SMC चैलेंज</h3>
+        <h3 class="en-text">Live Stream SMC Challenges</h3><h3 class="hi-text">लाइव स्ट्रीम SMC चैलेंज</h3>
         <p class="en-text">Win direct $EXSL wallet rewards by participating in daily Simple Price Action &amp; SMC chart quizzes on YouTube.</p>
         <p class="hi-text">YouTube पर रोज़ाना की लाइव स्ट्रीम में सही चार्ट एनालिसिस और क्विज़ जीतकर सीधे वॉलेट में $EXSL पाएँ।</p>
       </div>
       <div class="feature-card">
         <div class="icon-box">🛒</div>
-        <h3 class="en-text">Extrasalary Store Discounts</h3>
-        <h3 class="hi-text">Extrasalary Store पर छूट</h3>
+        <h3 class="en-text">Extrasalary Store Discounts</h3><h3 class="hi-text">Extrasalary Store पर छूट</h3>
         <p class="en-text">Verified token holders unlock VIP discounts on trading blueprints, journals, and automated ETF screeners.</p>
         <p class="hi-text">टोकन होल्डर्स को हमारी ई-बुक्स, ट्रेडिंग जर्नल और ETF स्क्रीनर्स पर विशेष VIP डिस्काउंट मिलेगा।</p>
       </div>
       <div class="feature-card">
         <div class="icon-box">🎓</div>
-        <h3 class="en-text">Learn &amp; Earn Quizzes</h3>
-        <h3 class="hi-text">लर्न एंड अर्न क्विज़</h3>
+        <h3 class="en-text">Learn &amp; Earn Quizzes</h3><h3 class="hi-text">लर्न एंड अर्न क्विज़</h3>
         <p class="en-text">Complete candlestick pattern and risk-management quizzes on www.exsalary.com for weekly community drops.</p>
         <p class="hi-text">वेबसाइट पर कैंडलस्टिक पैटर्न क्विज़ पूरा करने वाले पाठकों को साप्ताहिक टोकन रिवॉर्ड।</p>
       </div>
       <div class="feature-card">
         <div class="icon-box">🏆</div>
-        <h3 class="en-text">Trader Leaderboard</h3>
-        <h3 class="hi-text">कम्युनिटी लीडरबोर्ड</h3>
+        <h3 class="en-text">Trader Leaderboard</h3><h3 class="hi-text">कम्युनिटी लीडरबोर्ड</h3>
         <p class="en-text">Monthly bonus allocations for top contributors sharing disciplined setups on Telegram and X.</p>
         <p class="hi-text">टेलीग्राम और X (@extrasalarydotcom) पर सक्रिय सदस्यों के लिए हर महीने विशेष बोनस।</p>
       </div>
     </div>
 
-    <!-- Live New Coin Launches & Binance / Crypto News Hub -->
+    <!-- Live New Coin Launches & Binance News -->
     <h2 class="section-title en-text" id="live-news">Live New Coin Launches &amp; Exchange News</h2>
     <h2 class="section-title hi-text">नए कॉइन लॉन्च और बाइनेंस क्रिप्टो न्यूज़</h2>
     <div class="news-hub">
       <div class="hub-panel">
-        <div class="hub-header">
-          <h3>🔥 Trending &amp; Hot Coins</h3>
-          <span class="bnb-pill">LIVE RADAR</span>
-        </div>
-        <div id="trending-coins-list">
-          <p style="color: var(--text-muted); font-size: 13px;">Loading live market movers...</p>
-        </div>
-        <div class="binance-btn">
-          <a href="https://www.binance.com/en/markets/newListing" target="_blank">Check Official Binance New Listings ↗</a>
-        </div>
+        <div class="hub-header"><h3>🔥 Trending &amp; Hot Coins</h3><span class="bnb-pill">LIVE RADAR</span></div>
+        <div id="trending-coins-list"><p style="color:var(--text-muted);font-size:13px;">Loading live market movers...</p></div>
+        <div class="binance-btn"><a href="https://www.binance.com/en/markets/newListing" target="_blank">Check Official Binance New Listings ↗</a></div>
       </div>
-
       <div class="hub-panel">
-        <div class="hub-header">
-          <h3>📰 Latest Binance &amp; Crypto News</h3>
-          <span class="bnb-pill" style="background: rgba(34,197,94,0.15); color: #22c55e; border-color: rgba(34,197,94,0.4);">AUTO-UPDATED</span>
-        </div>
-        <div id="crypto-news-list">
-          <p style="color: var(--text-muted); font-size: 13px;">Loading latest exchange announcements &amp; news...</p>
-        </div>
-        <div class="binance-btn">
-          <a href="https://www.binance.com/en/support/announcement/new-cryptocurrency-listing?c=48" target="_blank">View Binance Listing Announcements ↗</a>
-        </div>
+        <div class="hub-header"><h3>📰 Latest Binance &amp; Crypto News</h3><span class="bnb-pill" style="background:rgba(34,197,94,0.15);color:#22c55e;border-color:rgba(34,197,94,0.4);">AUTO-UPDATED</span></div>
+        <div id="crypto-news-list"><p style="color:var(--text-muted);font-size:13px;">Loading latest exchange news...</p></div>
+        <div class="binance-btn"><a href="https://www.binance.com/en/support/announcement/new-cryptocurrency-listing?c=48" target="_blank">View Binance Listing Announcements ↗</a></div>
       </div>
     </div>
 
@@ -745,46 +363,14 @@
     <h2 class="section-title en-text" id="tokenomics">Transparent Tokenomics</h2>
     <h2 class="section-title hi-text">पारदर्शी टोकनॉमिक्स</h2>
     <div class="tokenomics-box">
-      <div class="progress-bar">
-        <div class="bar-1" title="55% Liquidity"></div>
-        <div class="bar-2" title="20% Community Rewards"></div>
-        <div class="bar-3" title="15% Ecosystem"></div>
-        <div class="bar-4" title="10% Founder Vested"></div>
-      </div>
+      <div class="progress-bar"><div class="bar-1"></div><div class="bar-2"></div><div class="bar-3"></div><div class="bar-4"></div></div>
       <table>
-        <thead>
-          <tr>
-            <th>Allocation Category</th>
-            <th>Share</th>
-            <th>Tokens</th>
-            <th>Lock / Purpose</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Allocation Category</th><th>Share</th><th>Tokens</th><th>Lock / Purpose</th></tr></thead>
         <tbody>
-          <tr>
-            <td><span class="dot-ind" style="background:#22c55e;"></span>Public Liquidity (PancakeSwap)</td>
-            <td><strong>55%</strong></td>
-            <td>55,000,000</td>
-            <td>Locked for 12 Months</td>
-          </tr>
-          <tr>
-            <td><span class="dot-ind" style="background:#3b82f6;"></span>Community &amp; Live Giveaways</td>
-            <td><strong>20%</strong></td>
-            <td>20,000,000</td>
-            <td>Live Quizzes &amp; Airdrops</td>
-          </tr>
-          <tr>
-            <td><span class="dot-ind" style="background:#f59e0b;"></span>Ecosystem &amp; Store Integration</td>
-            <td><strong>15%</strong></td>
-            <td>15,000,000</td>
-            <td>Platform Tools &amp; Discounts</td>
-          </tr>
-          <tr>
-            <td><span class="dot-ind" style="background:#ef4444;"></span>Founder &amp; Development</td>
-            <td><strong>10%</strong></td>
-            <td>10,000,000</td>
-            <td>12-Month Gradual Vesting</td>
-          </tr>
+          <tr><td><span class="dot-ind" style="background:#22c55e;"></span>Public Liquidity (PancakeSwap)</td><td><strong>55%</strong></td><td>55,000,000</td><td>Locked for 12 Months</td></tr>
+          <tr><td><span class="dot-ind" style="background:#3b82f6;"></span>Community &amp; Live Giveaways</td><td><strong>20%</strong></td><td>20,000,000</td><td>Live Quizzes &amp; Airdrops</td></tr>
+          <tr><td><span class="dot-ind" style="background:#f59e0b;"></span>Ecosystem &amp; Store Integration</td><td><strong>15%</strong></td><td>15,000,000</td><td>Platform Tools &amp; Discounts</td></tr>
+          <tr><td><span class="dot-ind" style="background:#ef4444;"></span>Founder &amp; Development</td><td><strong>10%</strong></td><td>10,000,000</td><td>12-Month Gradual Vesting</td></tr>
         </tbody>
       </table>
     </div>
@@ -794,42 +380,23 @@
     <h2 class="section-title hi-text">लॉन्च रोडमैप</h2>
     <div class="roadmap-grid">
       <div class="phase-card">
-        <div class="phase-tag">Phase 01 • Current</div>
-        <h3>Foundation &amp; Community</h3>
-        <ul>
-          <li>Official Web3 portal live on GitHub Pages</li>
-          <li>Community announcement across YouTube, X &amp; Telegram</li>
-          <li>BEP-20 smart contract deployment &amp; verification</li>
-        </ul>
+        <div class="phase-tag">Phase 01 • Current</div><h3>Foundation &amp; Community</h3>
+        <ul><li>Official Web3 portal live on GitHub Pages</li><li>Community announcement on YouTube, X &amp; Telegram</li><li>BEP-20 smart contract deployment &amp; verification</li></ul>
       </div>
-      <div class="phase-card" style="border-top-color: #3b82f6;">
-        <div class="phase-tag" style="color: #60a5fa;">Phase 02 • Launch</div>
-        <h3>Fair Launch &amp; Liquidity Lock</h3>
-        <ul>
-          <li>PancakeSwap liquidity pool creation</li>
-          <li>12-month LP lock proof published publicly</li>
-          <li>BscScan &amp; DexScreener profile verification</li>
-        </ul>
+      <div class="phase-card" style="border-top-color:#3b82f6;">
+        <div class="phase-tag" style="color:#60a5fa;">Phase 02 • Launch</div><h3>Fair Launch &amp; Liquidity Lock</h3>
+        <ul><li>PancakeSwap liquidity pool creation</li><li>12-month LP lock proof published publicly</li><li>BscScan &amp; DexScreener profile verification</li></ul>
       </div>
-      <div class="phase-card" style="border-top-color: #f59e0b;">
-        <div class="phase-tag" style="color: #fbbf24;">Phase 03 • Utility</div>
-        <h3>Live Rewards &amp; Store Access</h3>
-        <ul>
-          <li>Daily $EXSL giveaways on SMC live streams</li>
-          <li>Extrasalary Store holder discount activation</li>
-          <li>Learn &amp; Earn quizzes on exsalary.com</li>
-        </ul>
+      <div class="phase-card" style="border-top-color:#f59e0b;">
+        <div class="phase-tag" style="color:#fbbf24;">Phase 03 • Utility</div><h3>Live Rewards &amp; Store Access</h3>
+        <ul><li>Daily $EXSL giveaways on SMC live streams</li><li>Extrasalary Store holder discount activation</li><li>Learn &amp; Earn quizzes on exsalary.com</li></ul>
       </div>
     </div>
 
-    <!-- Short Inline Disclaimer -->
+    <!-- Disclaimer -->
     <div class="disclaimer">
-      <span class="en-text">
-        <strong>Notice:</strong> $EXSL is strictly a community reward, educational, and utility token for the <em>ExtrasalaryDotcom</em> ecosystem—not a financial investment or security. Always review our full <a onclick="openPolicy('disclaimer')" style="color:#ffffff; text-decoration:underline; cursor:pointer;">Risk Disclaimer</a> and <a onclick="openPolicy('terms')" style="color:#ffffff; text-decoration:underline; cursor:pointer;">Terms &amp; Conditions</a> before participating.
-      </span>
-      <span class="hi-text">
-        <strong>सूचना:</strong> $EXSL केवल <em>ExtrasalaryDotcom</em> कम्युनिटी के शिक्षा, मनोरंजन और यूटिलिटी रिवॉर्ड के लिए है—यह कोई निवेश योजना नहीं है। कृपया भाग लेने से पहले हमारा पूरा <a onclick="openPolicy('disclaimer')" style="color:#ffffff; text-decoration:underline; cursor:pointer;">Risk Disclaimer</a> और <a onclick="openPolicy('terms')" style="color:#ffffff; text-decoration:underline; cursor:pointer;">Terms &amp; Conditions</a> पढ़ें।
-      </span>
+      <span class="en-text"><strong>Notice:</strong> $EXSL is strictly a community reward, educational, and utility token for the <em>ExtrasalaryDotcom</em> ecosystem—not a financial investment or security. Read our full <a onclick="openPolicy('disclaimer')" style="color:#fff;text-decoration:underline;cursor:pointer;">Risk Disclaimer</a> and <a onclick="openPolicy('terms')" style="color:#fff;text-decoration:underline;cursor:pointer;">Terms &amp; Conditions</a> before participating.</span>
+      <span class="hi-text"><strong>सूचना:</strong> $EXSL केवल <em>ExtrasalaryDotcom</em> कम्युनिटी के शिक्षा, मनोरंजन और यूटिलिटी रिवॉर्ड के लिए है—यह कोई निवेश योजना नहीं है। कृपया भाग लेने से पहले <a onclick="openPolicy('disclaimer')" style="color:#fff;text-decoration:underline;cursor:pointer;">Risk Disclaimer</a> और <a onclick="openPolicy('terms')" style="color:#fff;text-decoration:underline;cursor:pointer;">Terms &amp; Conditions</a> पढ़ें।</span>
     </div>
 
     <!-- Footer -->
@@ -853,7 +420,7 @@
     </footer>
   </div>
 
-  <!-- All-in-One Modal for About, Privacy, Terms & Risk Disclaimer -->
+  <!-- All-in-One Modal -->
   <div class="modal-overlay" id="policyModal" onclick="if(event.target===this) closePolicy()">
     <div class="modal-box">
       <button class="modal-close" onclick="closePolicy()">✕ Close</button>
@@ -868,7 +435,6 @@
   </div>
 
   <script>
-    // Language Toggle
     let isHindi = false;
     function toggleLang() {
       isHindi = !isHindi;
@@ -877,145 +443,59 @@
       document.getElementById('langToggle').innerText = isHindi ? 'Read in English' : 'हिंदी में पढ़ें';
     }
 
-    // All-in-One Legal & About Modal Data
     const policyData = {
-      about: `
-        <h2>About <span style="color:#22c55e;">Extrasalary</span><span style="color:#ef4444;">Dotcom</span> ($EXSL)</h2>
-        <p><strong>ExtrasalaryDotcom</strong> (<strong>www.exsalary.com</strong> and <strong>@extrasalarydotcom</strong>) is an independent financial education, market analysis, and digital tools initiative built to help everyday learners understand price action, Smart Money Concepts (SMC), and disciplined risk management.</p>
-        <h3>Our Mission</h3>
-        <p>We aim to build an engaging, transparent community where active learners are rewarded for consistency and skill growth through daily live streams, free online financial calculators, and structured educational guides.</p>
-        <h3>Why $EXSL Was Created</h3>
-        <ul>
-          <li><strong>Live Stream Rewards:</strong> Rewarding active viewers in daily Price Action &amp; SMC chart challenges.</li>
-          <li><strong>Ecosystem Utility:</strong> Unlocking VIP discounts on eBooks, journals, and ETF swing screeners at the Extrasalary Store.</li>
-          <li><strong>Transparency:</strong> Deployed on BNB Smart Chain (BEP-20) with clearly defined tokenomics and locked liquidity.</li>
-        </ul>
-      `,
-      privacy: `
-        <h2>Privacy Policy</h2>
-        <p><strong>Last Updated:</strong> December 2026</p>
-        <p>At <strong>ExtrasalaryDotcom ($EXSL)</strong>, we respect your digital privacy. This page is a static informational portal hosted on GitHub Pages.</p>
-        <h3>1. No Personal Data or Private Key Collection</h3>
-        <p>We do <strong>not</strong> collect, request, or store personal identity documents, passwords, seed phrases, or wallet private keys. Never share your 12-word recovery phrase with anyone.</p>
-        <h3>2. Public Blockchain Data</h3>
-        <p>When you interact with BNB Smart Chain or PancakeSwap, your public wallet address and transactions are visible on BscScan, which is outside our control.</p>
-        <h3>3. Third-Party APIs &amp; Links</h3>
-        <p>Live market rates and news headlines are fetched from public APIs (CoinGecko &amp; CryptoCompare). External links (YouTube, X, Telegram, WhatsApp, Facebook, Binance, exsalary.com) follow their own privacy policies.</p>
-      `,
-      terms: `
-        <h2>Terms &amp; Conditions</h2>
-        <p><strong>Last Updated:</strong> December 2026</p>
-        <p>By accessing this portal or interacting with the <strong>$EXSL</strong> token on BNB Smart Chain (BEP-20), you agree to the following terms:</p>
-        <h3>1. Utility &amp; Community Purpose Only</h3>
-        <p>$EXSL is strictly a community reward, educational engagement, and ecosystem utility token for <strong>ExtrasalaryDotcom</strong>. It does not grant equity, shares, ownership, dividends, or any legal or financial claim in any business.</p>
-        <h3>2. Eligibility &amp; Conduct</h3>
-        <p>You confirm that you are at least 18 years old and legally permitted to interact with blockchain tokens in your jurisdiction, and you agree not to impersonate the ExtrasalaryDotcom brand or engage in unlawful manipulation.</p>
-        <h3>3. Intellectual Property &amp; Anti-Scam Notice</h3>
-        <p>All branding and educational materials belong to ExtrasalaryDotcom. Official team members will never message you first asking for funds or seed phrases—verify the official Contract Address exclusively on our home page.</p>
-      `,
-      disclaimer: `
-        <h2>Risk Disclaimer</h2>
-        <p><strong>Last Updated:</strong> December 2026</p>
-        <p style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.4);padding:12px;border-radius:8px;color:#fca5a5;">
-          <strong>High-Risk Warning:</strong> Digital tokens and decentralized finance (DeFi) assets involve extreme market volatility. Prices can change rapidly, and you could lose the entire value of any tokens you acquire.
-        </p>
-        <h3>1. No Financial or Investment Advice</h3>
-        <p>All content on ExtrasalaryDotcom ($EXSL), www.exsalary.com, and @extrasalarydotcom channels is strictly for educational and community purposes—not financial, investment, legal, or tax advice.</p>
-        <h3>2. No Guarantee of Value</h3>
-        <p>$EXSL carries no promise or guarantee of future price appreciation, liquidity depth, exchange listings, or financial profit.</p>
-        <h3>3. Regulatory &amp; Tax Responsibility</h3>
-        <p>Users are solely responsible for complying with local cryptocurrency regulations and reporting applicable taxes (including Virtual Digital Asset taxes and TDS where applicable).</p>
-      `
+      about: `<h2>About <span style="color:#22c55e;">Extrasalary</span><span style="color:#ef4444;">Dotcom</span> ($EXSL)</h2><p><strong>ExtrasalaryDotcom</strong> (<strong>www.exsalary.com</strong> and <strong>@extrasalarydotcom</strong>) is an independent financial education, market analysis, and digital tools initiative built to help learners understand price action, Smart Money Concepts (SMC), and disciplined risk management.</p><h3>Our Mission</h3><p>We reward active learners for consistency and skill growth through daily live streams, free online financial calculators, and structured educational guides.</p><h3>Why $EXSL Was Created</h3><ul><li><strong>Live Stream Rewards:</strong> Direct rewards for daily Price Action &amp; SMC chart challenges.</li><li><strong>Ecosystem Utility:</strong> VIP discounts on eBooks, journals, and ETF swing screeners at Extrasalary Store.</li><li><strong>Transparency:</strong> Deployed on BNB Smart Chain (BEP-20) with defined tokenomics and locked liquidity.</li></ul>`,
+      privacy: `<h2>Privacy Policy</h2><p><strong>Last Updated:</strong> December 2026</p><p>At <strong>ExtrasalaryDotcom ($EXSL)</strong>, we respect your privacy. This website is a static informational portal hosted on GitHub Pages.</p><h3>1. No Personal Data or Private Key Collection</h3><p>We do <strong>not</strong> collect, request, or store personal IDs, passwords, seed phrases, or wallet private keys. Never share your 12-word recovery phrase with anyone.</p><h3>2. Public Blockchain &amp; Third-Party APIs</h3><p>Blockchain transactions on BscScan are public. Live prices and news are fetched from CoinGecko and CryptoCompare public APIs.</p>`,
+      terms: `<h2>Terms &amp; Conditions</h2><p><strong>Last Updated:</strong> December 2026</p><p>By accessing this portal or interacting with <strong>$EXSL</strong> on BNB Smart Chain (BEP-20), you agree to these terms:</p><h3>1. Utility &amp; Community Purpose Only</h3><p>$EXSL is strictly a community reward, educational engagement, and utility token for <strong>ExtrasalaryDotcom</strong>—not equity, shares, or a financial claim in any business.</p><h3>2. Eligibility &amp; Anti-Scam Notice</h3><p>You confirm you are at least 18 years old and legally permitted to use blockchain tokens in your jurisdiction. Official team members never DM first asking for funds or seed phrases.</p>`,
+      disclaimer: `<h2>Risk Disclaimer</h2><p><strong>Last Updated:</strong> December 2026</p><p style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.4);padding:12px;border-radius:8px;color:#fca5a5;"><strong>High-Risk Warning:</strong> Digital tokens involve extreme volatility. Prices can change rapidly, and you could lose the entire value of any tokens acquired.</p><h3>1. No Financial Advice or Profit Guarantee</h3><p>All content on ExtrasalaryDotcom ($EXSL) and www.exsalary.com is strictly educational—not financial, investment, or tax advice, with no guarantee of price appreciation.</p><h3>2. Tax &amp; Legal Responsibility</h3><p>Users are solely responsible for complying with local crypto regulations and applicable taxes (including VDA taxes and TDS).</p>`
     };
 
     function openPolicy(type) {
       document.getElementById('modalBody').innerHTML = policyData[type];
-      document.querySelectorAll('.m-tab').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.m-tab').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + type).classList.add('active');
       document.getElementById('policyModal').style.display = 'flex';
     }
-    function closePolicy() {
-      document.getElementById('policyModal').style.display = 'none';
-    }
+    function closePolicy() { document.getElementById('policyModal').style.display = 'none'; }
 
-    // 1. Live Ticker Prices (CoinGecko)
     async function updateTickerPrices() {
       try {
         const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,binancecoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true');
-        const data = await res.json();
-        const formatCoin = (coin) => {
-          const price = coin.usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-          const change = coin.usd_24h_change.toFixed(2);
-          const cls = change >= 0 ? 't-up' : 't-down';
-          const arrow = change >= 0 ? '▲' : '▼';
-          return `$${price} <span class="${cls}">(${arrow} ${Math.abs(change)}%)</span>`;
-        };
-        document.getElementById('btc-price').innerHTML = formatCoin(data.bitcoin);
-        document.querySelector('.btc-dup').innerHTML = formatCoin(data.bitcoin);
-        document.getElementById('bnb-price').innerHTML = formatCoin(data.binancecoin);
-        document.querySelector('.bnb-dup').innerHTML = formatCoin(data.binancecoin);
-        document.getElementById('eth-price').innerHTML = formatCoin(data.ethereum);
-        document.querySelector('.eth-dup').innerHTML = formatCoin(data.ethereum);
-        document.getElementById('sol-price').innerHTML = formatCoin(data.solana);
-        document.querySelector('.sol-dup').innerHTML = formatCoin(data.solana);
+        const d = await res.json();
+        const fmt = (c) => `$${c.usd.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} <span class="${c.usd_24h_change>=0?'t-up':'t-down'}">(${c.usd_24h_change>=0?'▲':'▼'} ${Math.abs(c.usd_24h_change).toFixed(2)}%)</span>`;
+        document.getElementById('btc-price').innerHTML = document.querySelector('.btc-dup').innerHTML = fmt(d.bitcoin);
+        document.getElementById('bnb-price').innerHTML = document.querySelector('.bnb-dup').innerHTML = fmt(d.binancecoin);
+        document.getElementById('eth-price').innerHTML = document.querySelector('.eth-dup').innerHTML = fmt(d.ethereum);
+        document.getElementById('sol-price').innerHTML = document.querySelector('.sol-dup').innerHTML = fmt(d.solana);
       } catch (e) {}
     }
 
-    // 2. Live Trending Coins Radar
     async function loadTrendingCoins() {
       try {
         const res = await fetch('https://api.coingecko.com/api/v3/search/trending');
-        const data = await res.json();
-        const coins = data.coins.slice(0, 5);
-        document.getElementById('trending-coins-list').innerHTML = coins.map(c => {
-          const item = c.item;
-          const rank = item.market_cap_rank ? `Rank #${item.market_cap_rank}` : 'New / Hot';
-          return `
-            <div class="trending-item">
-              <div class="trending-left">
-                <img src="${item.small}" alt="${item.name}">
-                <div>
-                  <div class="coin-name">${item.name}</div>
-                  <div class="coin-sym">${item.symbol}</div>
-                </div>
-              </div>
-              <span class="rank-tag">${rank}</span>
-            </div>
-          `;
-        }).join('');
-      } catch (e) {
-        document.getElementById('trending-coins-list').innerHTML = '<p style="color:#94a3b8;font-size:13px;">Check live listings directly via the button below.</p>';
-      }
+        const d = await res.json();
+        document.getElementById('trending-coins-list').innerHTML = d.coins.slice(0,5).map(c => `
+          <div class="trending-item">
+            <div class="trending-left"><img src="${c.item.small}" alt="${c.item.name}"><div><div class="coin-name">${c.item.name}</div><div class="coin-sym">${c.item.symbol}</div></div></div>
+            <span class="rank-tag">${c.item.market_cap_rank ? 'Rank #'+c.item.market_cap_rank : 'Hot'}</span>
+          </div>`).join('');
+      } catch (e) { document.getElementById('trending-coins-list').innerHTML = '<p style="color:#94a3b8;font-size:13px;">Check live listings via button below.</p>'; }
     }
 
-    // 3. Live Crypto & Binance News Feed
     async function loadCryptoNews() {
       try {
         const res = await fetch('https://min-api.cryptocompare.com/data/v2/news/?lang=EN');
-        const data = await res.json();
-        const articles = data.Data.slice(0, 4);
-        document.getElementById('crypto-news-list').innerHTML = articles.map(art => {
-          const date = new Date(art.published_on * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          return `
-            <div class="news-item">
-              <a href="${art.url}" target="_blank" rel="noopener">${art.title}</a>
-              <div class="news-meta">
-                <span>Source: ${art.source_info.name}</span>
-                <span>${date}</span>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } catch (e) {
-        document.getElementById('crypto-news-list').innerHTML = '<p style="color:#94a3b8;font-size:13px;">Click below to view the latest Binance new coin listings.</p>';
-      }
+        const d = await res.json();
+        document.getElementById('crypto-news-list').innerHTML = d.Data.slice(0,4).map(a => `
+          <div class="news-item">
+            <a href="${a.url}" target="_blank" rel="noopener">${a.title}</a>
+            <div class="news-meta"><span>Source: ${a.source_info.name}</span><span>${new Date(a.published_on*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span></div>
+          </div>`).join('');
+      } catch (e) { document.getElementById('crypto-news-list').innerHTML = '<p style="color:#94a3b8;font-size:13px;">Click below for Binance new listings.</p>'; }
     }
 
-    updateTickerPrices();
-    loadTrendingCoins();
-    loadCryptoNews();
+    updateTickerPrices(); loadTrendingCoins(); loadCryptoNews();
     setInterval(updateTickerPrices, 60000);
   </script>
-
 </body>
 </html>
