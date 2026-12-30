@@ -41,22 +41,25 @@
       user-select: text;
     }
 
-    /* ==================== SECURE LOGIN OVERLAY ==================== */
+    /* ==================== SECURE LOGIN OVERLAY (CENTERED ON ALL SCREENS) ==================== */
     #authSection {
+      width: 100%;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px 16px;
+      margin: 0 auto;
     }
     .auth-brand {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       font-size: 1.85rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin: 0 auto 6px;
       text-align: center;
     }
     .auth-brand img {
@@ -69,7 +72,7 @@
       color: var(--text-muted);
       font-size: 0.9rem;
       text-align: center;
-      margin-bottom: 18px;
+      margin: 0 auto 18px;
     }
     .auth-card {
       background: var(--bg-card);
@@ -78,6 +81,7 @@
       padding: 24px;
       width: 100%;
       max-width: 440px;
+      margin: 0 auto;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
     .shield-badge {
@@ -639,8 +643,7 @@
         </div>
         <div class="btn-group">
           <a href="https://www.exsalary.com" target="_blank" rel="noopener" class="btn btn-primary">Visit exsalary.com ↗</a>
-          <a href="https://extrasalarydotcom.github.io/Extrasalary-store/" target="_blank" rel="noopener" class="btn btn-secondary">E Digital Store</a>
-           <a href="https://extrsalarydotcom.github.io/Extrasalary-store/" target="_blank" rel="noopener" class="btn btn-secondary">Explore Digital Store</a>
+          <a href="https://extrasalarydotcom.github.io/Extrasalary-store/" target="_blank" rel="noopener" class="btn btn-secondary">Explore Digital Store</a>
         </div>
       </section>
 
@@ -1183,7 +1186,7 @@
       } else {
         stopSessionTimer();
         dashboardSection.style.display = "none";
-        authSection.style.display = "block";
+        authSection.style.display = "flex";
         updateLockoutUI();
       }
     });
