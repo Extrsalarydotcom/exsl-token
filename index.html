@@ -33,6 +33,12 @@
       margin: 0;
       padding: 0;
       line-height: 1.65;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     /* ==================== SECURE LOGIN OVERLAY ==================== */
@@ -124,6 +130,31 @@
     }
     .form-group input:focus { border-color: var(--accent); }
     .form-group input:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Password View/Hide Wrapper */
+    .pwd-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pwd-wrap input {
+      padding-right: 68px;
+    }
+    .toggle-pwd-btn {
+      position: absolute;
+      right: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #93c5fd;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .toggle-pwd-btn:hover { background: #334155; color: #fff; }
+
     .hp-wrap { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; pointer-events: none; }
     .captcha-row { display: flex; gap: 8px; align-items: center; }
     .captcha-q {
@@ -481,7 +512,7 @@
     .hi-text { display: none; }
   </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 
   <!-- ==================== 1. SECURE MEMBER LOGIN GATE ==================== -->
   <div id="authSection">
@@ -492,7 +523,7 @@
     <div class="auth-sub">Official Trading, Education &amp; $EXSL Community Ecosystem</div>
 
     <div class="auth-card">
-      <div class="shield-badge">🛡️ 4-Layer AI Bot Shield &amp; Multi-Device Access Active</div>
+      <div class="shield-badge">🛡️ Full Security Shield &amp; Multi-Device Access Active</div>
 
       <div class="tabs">
         <button id="loginTab" class="tab-btn active" type="button">लॉगिन (Login)</button>
@@ -513,7 +544,10 @@
 
         <div class="form-group">
           <label for="passwordInput">पासवर्ड (कम से कम 6 अक्षर)</label>
-          <input type="password" id="passwordInput" placeholder="••••••••" minlength="6" required />
+          <div class="pwd-wrap">
+            <input type="password" id="passwordInput" placeholder="••••••••" minlength="6" required />
+            <button type="button" id="togglePwdBtn" class="toggle-pwd-btn" title="पासवर्ड देखें या छिपाएं">👁️ Show</button>
+          </div>
         </div>
 
         <!-- Layer 4: Math CAPTCHA -->
@@ -750,8 +784,20 @@
     </div>
   </div>
 
-  <!-- Non-Module UI Scripts (Language, Policy Modal & Live Market Feed) -->
+  <!-- Non-Module UI Scripts + Anti-Inspect Protection -->
   <script>
+    // Block View Source, Inspect Element & Save shortcuts (while allowing Paste in inputs)
+    document.addEventListener('keydown', function(e) {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+        (e.ctrlKey && ['u', 'U', 's', 'S'].includes(e.key))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
     let isHindi = false;
     function toggleLang() {
       isHindi = !isHindi;
@@ -853,6 +899,7 @@
     const websiteHp = document.getElementById("websiteHp");
     const emailInput = document.getElementById("emailInput");
     const passwordInput = document.getElementById("passwordInput");
+    const togglePwdBtn = document.getElementById("togglePwdBtn");
     const captchaQuestion = document.getElementById("captchaQuestion");
     const captchaInput = document.getElementById("captchaInput");
     const refreshCaptchaBtn = document.getElementById("refreshCaptchaBtn");
@@ -867,10 +914,21 @@
 
     let isSignupMode = false;
 
+    // Password View / Hide Toggle
+    togglePwdBtn.addEventListener("click", () => {
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        togglePwdBtn.textContent = "🙈 Hide";
+      } else {
+        passwordInput.type = "password";
+        togglePwdBtn.textContent = "👁️ Show";
+      }
+    });
+
     // 4-Layer AI Bot Shield
     const pageLoadTime = Date.now();
     let humanInteracted = false;
-    ["mousemove", "keydown", "touchstart", "pointerdown"].forEach((evt) => {
+    ["mousemove", "keydown", "touchstart", "pointerdown", "paste"].forEach((evt) => {
       window.addEventListener(evt, () => { humanInteracted = true; }, { once: true, passive: true });
     });
 
@@ -888,7 +946,7 @@
     function checkBotShield() {
       if (websiteHp.value.trim() !== "") return "AI Bot Shield (Layer 1): संदिग्ध स्वचालित अनुरोध ब्लॉक किया गया।";
       if (navigator.webdriver === true) return "AI Bot Shield (Layer 2): ऑटोमेटेड ब्राउज़र की अनुमति नहीं है।";
-      if (Date.now() - pageLoadTime < 2500 || !humanInteracted) return "AI Bot Shield (Layer 3): बहुत तेज़ सबमिशन! कृपया सामान्य रूप से फ़ॉर्म भरें।";
+      if (Date.now() - pageLoadTime < 2000 || !humanInteracted) return "AI Bot Shield (Layer 3): बहुत तेज़ सबमिशन! कृपया सामान्य रूप से फ़ॉर्म भरें।";
       if (parseInt(captchaInput.value.trim(), 10) !== captchaAnswer) {
         generateCaptcha();
         return "AI Bot Shield (Layer 4): Math CAPTCHA का उत्तर गलत है। कृपया नया प्रश्न हल करें।";
@@ -924,6 +982,7 @@
     function setFormDisabled(disabled) {
       emailInput.disabled = disabled;
       passwordInput.disabled = disabled;
+      togglePwdBtn.disabled = disabled;
       captchaInput.disabled = disabled;
       submitBtn.disabled = disabled;
     }
@@ -1061,12 +1120,14 @@
         resetFailedAttempts();
         generateCaptcha();
 
-        await addDoc(collection(db, "login_logs"), {
-          uid: userCred.user.uid,
-          email: userCred.user.email,
-          action: isSignupMode ? "signup" : "login",
-          timestamp: serverTimestamp()
-        });
+        try {
+          await addDoc(collection(db, "login_logs"), {
+            uid: userCred.user.uid,
+            email: userCred.user.email,
+            action: isSignupMode ? "signup" : "login",
+            timestamp: serverTimestamp()
+          });
+        } catch (logErr) {}
       } catch (err) {
         generateCaptcha();
         if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
@@ -1115,6 +1176,8 @@
         authSection.style.display = "none";
         dashboardSection.style.display = "block";
         userEmailDisplay.textContent = "🛡️ सुरक्षित सदस्य: " + user.email;
+        passwordInput.type = "password";
+        togglePwdBtn.textContent = "👁️ Show";
         startSessionTimer();
       } else {
         stopSessionTimer();
