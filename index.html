@@ -347,15 +347,28 @@
     .copy-ca-btn:hover { background: #22c55e; color: #052e16; }
     .copy-ca-btn.copied { background: #22c55e; color: #052e16; border-color: #22c55e; }
     .btn-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .btn { text-decoration: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; border: none; font-family: inherit; }
+    .btn { text-decoration: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; border: none; font-family: inherit; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.9; }
     .btn-primary { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; border: 1px solid #22c55e; }
     .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
 
     /* Metrics */
-    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
     .metric-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 18px; border-radius: 14px; text-align: center; }
     .metric-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; }
     .metric-val { font-size: 20px; font-weight: 700; margin-top: 6px; }
+
+    /* Official Community Channels Box */
+    .community-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .community-box h3 { margin: 0 0 6px; font-size: 18px; color: #fff; }
+    .community-box p { margin: 0 0 16px; font-size: 13.5px; color: var(--text-muted); }
 
     /* Sections */
     .section-title { font-size: 23px; font-weight: 700; margin: 40px 0 18px; display: flex; align-items: center; gap: 10px; }
@@ -741,6 +754,23 @@
       <div class="metric-card"><div class="metric-label">Total Supply</div><div class="metric-val">100,000,000</div></div>
       <div class="metric-card"><div class="metric-label">Network</div><div class="metric-val" style="color:#fbbf24;">BNB Chain</div></div>
       <div class="metric-card"><div class="metric-label">Liquidity Lock</div><div class="metric-val">12 Months</div></div>
+    </div>
+
+    <!-- Official YouTube, Telegram & WhatsApp Channels (Visible Outside & Inside) -->
+    <div class="community-box">
+      <h3>
+        <span class="en-text">Join Official <span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span> Channels</span>
+        <span class="hi-text">आधिकारिक <span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span> चैनलों से जुड़ें</span>
+      </h3>
+      <p>
+        <span class="en-text">Daily Live SMC &amp; Price Action Updates, Gold/BTC/Forex Levels &amp; $EXSL Announcements</span>
+        <span class="hi-text">रोज़ाना लाइव SMC व प्राइस एक्शन अपडेट्स, Gold/BTC/Forex लेवल्स और $EXSL घोषणाएं</span>
+      </p>
+      <div class="btn-group">
+        <a href="https://www.youtube.com/@extrasalarydotcom" target="_blank" rel="noopener" class="btn" style="background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5);">▶ YouTube Channel</a>
+        <a href="https://t.me/extrasalarydotcom_official" target="_blank" rel="noopener" class="btn" style="background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.5);">✈ Telegram Channel</a>
+        <a href="https://whatsapp.com/channel/0029VaA1Tbd8aKvCJoesqD2i" target="_blank" rel="noopener" class="btn" style="background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.5);">💬 WhatsApp Channel</a>
+      </div>
     </div>
 
     <!-- About -->
