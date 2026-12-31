@@ -201,7 +201,19 @@
 
     .container { max-width: 1080px; margin: 0 auto; padding: 30px 20px 60px; }
 
-    /* ==================== VIP MEMBER EXCLUSIVE SECTION (UNLOCKS AFTER LOGIN) ==================== */
+    /* ==================== FUTURE LOCK NOTICE (SHOWS ONLY WHEN REQUIRE_LOGIN_LOCK = true) ==================== */
+    #futureLockBox {
+      display: none;
+      text-align: center;
+      padding: 55px 24px;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(34, 197, 94, 0.45);
+      border-radius: 24px;
+      margin: 30px auto;
+      max-width: 620px;
+    }
+
+    /* ==================== VIP EXCLUSIVE MEMBER SECTION (SHOWS ONLY WHEN REQUIRE_LOGIN_LOCK = true) ==================== */
     #vipMemberZone {
       display: none;
       background: linear-gradient(135deg, rgba(22, 163, 74, 0.14), rgba(37, 99, 235, 0.14));
@@ -634,10 +646,17 @@
     </div>
   </nav>
 
-  <!-- ==================== MAIN WEBSITE CONTENT (OPENS FIRST) ==================== -->
-  <div class="container">
+  <!-- ==================== FUTURE LOCK BOX (ONLY WHEN REQUIRE_LOGIN_LOCK = true) ==================== -->
+  <div id="futureLockBox">
+    <h2 style="margin-top:0; color:#fff;">🔐 Members Only Portal</h2>
+    <p style="color:#cbd5e1; margin-bottom:20px;">इस पोर्टल को देखने के लिए कृपया अपनी मेंबर आईडी से लॉगिन करें।</p>
+    <button type="button" class="btn btn-primary" onclick="document.getElementById('openLoginNavBtn').click()">🔐 Member Login / Register</button>
+  </div>
 
-    <!-- VIP EXCLUSIVE MEMBER DASHBOARD (UNLOCKS ONLY AFTER LOGIN) -->
+  <!-- ==================== MAIN WEBSITE CONTENT (100% IDENTICAL OUTSIDE & INSIDE) ==================== -->
+  <div id="mainPortalContainer" class="container">
+
+    <!-- VIP EXCLUSIVE MEMBER DASHBOARD (SHOWS ONLY WHEN REQUIRE_LOGIN_LOCK = true AND USER LOGGED IN) -->
     <section id="vipMemberZone">
       <div class="vip-header">
         <div>
@@ -910,7 +929,6 @@
     function applyLanguageVisibility() {
       document.querySelectorAll('.en-text').forEach(el => el.style.display = isHindi ? 'none' : '');
       document.querySelectorAll('.hi-text').forEach(el => el.style.display = isHindi ? 'inline-block' : 'none');
-      // Block-level elements in Hindi
       document.querySelectorAll('p.hi-text, h2.hi-text, h3.hi-text, div.hi-text').forEach(el => {
         el.style.display = isHindi ? 'block' : 'none';
       });
@@ -1007,7 +1025,14 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Obfuscated Firebase Configuration
+    // =========================================================================
+    // FUTURE LOCK SWITCH (आपके पुराने Firestore Rules में कोई बदलाव नहीं होगा):
+    // false = बाहर और अंदर वेबसाइट 100% एक जैसी दिखेगी (अभी के लिए)
+    // true  = भविष्य में मेंबरशिप लॉक और VIP डैशबोर्ड चालू करने के लिए
+    // =========================================================================
+    const REQUIRE_LOGIN_LOCK = false;
+
+    // Obfuscated Firebase Configuration (Same Existing Project)
     const _0x9f2a = [
       "9JiYjhDM4YjYilDOxcDO4M2YiZmMyMWY6IWZ3pjN2ADMxYjMxIDN3gjOxIiOiQWSwBXYiwiI2YDMwEjNyEjM0cDOiojIklkclRmblN1Zul2ZhN3cl1mIsICcwFmLldWYy9GdzV2chJWZylmZuIWZ31S",
       "eyFGbhNXYyRHelJiOiQXZrNWdCV2ZhJ3b0NnIsIiYldXL5JXYsF2chJHd4VmI6ICZJR3Ylp2byBnIsISbvNmLwBXYlNXYiVmcpZmLiV2dtknchxWYzFmc0hXZiojIulWYt9GRoRXdhJCLiQzRyJGN",
@@ -1026,6 +1051,8 @@
     const closeLoginModalBtn = document.getElementById("closeLoginModalBtn");
     const memberSessionBar = document.getElementById("memberSessionBar");
     const vipMemberZone = document.getElementById("vipMemberZone");
+    const mainPortalContainer = document.getElementById("mainPortalContainer");
+    const futureLockBox = document.getElementById("futureLockBox");
 
     const loginTab = document.getElementById("loginTab");
     const signupTab = document.getElementById("signupTab");
@@ -1271,6 +1298,7 @@
         resetFailedAttempts();
         generateCaptcha();
 
+        // Uses existing Firestore "login_logs" collection (No Firestore Rules change needed)
         try {
           await addDoc(collection(db, "login_logs"), {
             uid: userCred.user.uid,
@@ -1326,10 +1354,15 @@
       if (user) {
         closeLoginModal();
         memberSessionBar.style.display = "block";
-        vipMemberZone.style.display = "block";
+        futureLockBox.style.display = "none";
+        mainPortalContainer.style.display = "block";
+
+        // Same view outside & inside while REQUIRE_LOGIN_LOCK is false
+        vipMemberZone.style.display = REQUIRE_LOGIN_LOCK ? "block" : "none";
+
         openLoginNavBtn.style.display = "none";
         heroLoginBtn.style.display = "none";
-        userEmailDisplay.textContent = "👑 VIP सदस्य: " + user.email;
+        userEmailDisplay.textContent = "सदस्य: " + user.email;
         passwordInput.type = "password";
         togglePwdBtn.textContent = "👁️ Show";
         startSessionTimer();
@@ -1339,6 +1372,14 @@
         vipMemberZone.style.display = "none";
         openLoginNavBtn.style.display = "inline-block";
         heroLoginBtn.style.display = "inline-block";
+
+        if (REQUIRE_LOGIN_LOCK) {
+          mainPortalContainer.style.display = "none";
+          futureLockBox.style.display = "block";
+        } else {
+          mainPortalContainer.style.display = "block";
+          futureLockBox.style.display = "none";
+        }
       }
     });
   </script>
