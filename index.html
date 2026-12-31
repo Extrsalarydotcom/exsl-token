@@ -325,6 +325,34 @@
       justify-content: center;
     }
     .ca-tag { background: rgba(34, 197, 94, 0.15); color: var(--green-bright); padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; }
+    .ca-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #f8fafc;
+      font-weight: 600;
+      word-break: break-all;
+      font-size: 12.5px;
+    }
+    .copy-ca-btn {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .copy-ca-btn:hover {
+      background: #22c55e;
+      color: #052e16;
+    }
+    .copy-ca-btn.copied {
+      background: #22c55e;
+      color: #052e16;
+      border-color: #22c55e;
+    }
     .btn-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     .btn { text-decoration: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; border: none; font-family: inherit; }
     .btn-primary { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; border: 1px solid #22c55e; }
@@ -690,7 +718,7 @@
       </div>
     </section>
 
-    <!-- Hero with Circular Coin Logo -->
+    <!-- Hero with Circular Coin Logo & Copyable Contract Address -->
     <section class="hero">
       <div class="hero-coin-wrap">
         <img src="logo.png" alt="$EXSL Coin Logo" class="hero-coin-img">
@@ -699,10 +727,14 @@
       <h1><span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span> ($EXSL)</h1>
       <p class="hero-sub en-text">The official community reward and utility token powering traders, live Price Action &amp; SMC learners, and digital tools across the <strong>exsalary.com</strong> ecosystem.</p>
       <p class="hero-sub hi-text"><strong>www.exsalary.com</strong> और <strong>@extrasalarydotcom</strong> कम्युनिटी के ट्रेडर्स और लाइव प्राइस एक्शन व SMC लर्नर्स के लिए आधिकारिक रिवॉर्ड और यूटिलिटी टोकन।</p>
+
+      <!-- BEP-20 Contract Address Box with 1-Click Copy -->
       <div class="ca-box">
         <span class="ca-tag">CONTRACT (BEP-20)</span>
-        <span>Official Contract Address will be published exclusively here at launch</span>
+        <span id="exslContractAddr" class="ca-addr">0x0000000000000000000000000000000000000000</span>
+        <button type="button" id="copyCaBtn" class="copy-ca-btn" onclick="copyContractAddress()">📋 Copy Address</button>
       </div>
+
       <div class="btn-group">
         <button id="heroLoginBtn" type="button" class="btn btn-primary">🔐 Member Login / Register</button>
         <a href="https://www.exsalary.com" target="_blank" rel="noopener" class="btn btn-secondary">Visit exsalary.com ↗</a>
@@ -933,6 +965,10 @@
         el.style.display = isHindi ? 'block' : 'none';
       });
       document.getElementById('langToggle').innerText = isHindi ? 'Read in English' : 'हिंदी में पढ़ें';
+      const copyBtn = document.getElementById('copyCaBtn');
+      if (copyBtn && !copyBtn.classList.contains('copied')) {
+        copyBtn.innerText = isHindi ? '📋 एड्रेस कॉपी करें' : '📋 Copy Address';
+      }
       if (document.getElementById('policyModal').style.display === 'flex') {
         document.getElementById('modalBody').innerHTML = isHindi ? policyDataHi[currentPolicyType] : policyDataEn[currentPolicyType];
       }
@@ -941,6 +977,38 @@
     function toggleLang() {
       isHindi = !isHindi;
       applyLanguageVisibility();
+    }
+
+    function copyContractAddress() {
+      const addrText = document.getElementById('exslContractAddr').innerText.trim();
+      const btn = document.getElementById('copyCaBtn');
+
+      const showCopiedState = () => {
+        btn.classList.add('copied');
+        btn.innerText = isHindi ? '✅ कॉपी हो गया!' : '✅ Copied!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerText = isHindi ? '📋 एड्रेस कॉपी करें' : '📋 Copy Address';
+        }, 2200);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(addrText).then(showCopiedState).catch(() => fallbackCopy(addrText, showCopiedState));
+      } else {
+        fallbackCopy(addrText, showCopiedState);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      callback();
     }
 
     const policyDataEn = {
