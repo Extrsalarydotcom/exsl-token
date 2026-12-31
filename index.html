@@ -41,197 +41,12 @@
       user-select: text;
     }
 
-    /* ==================== SECURE LOGIN OVERLAY (CENTERED ON ALL SCREENS) ==================== */
-    #authSection {
-      width: 100%;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      margin: 0 auto;
-    }
-    .auth-brand {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin: 0 auto 6px;
-      text-align: center;
-    }
-    .auth-brand img {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 2px solid var(--green-bright);
-    }
-    .auth-sub {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      text-align: center;
-      margin: 0 auto 18px;
-    }
-    .auth-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 24px;
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    }
-    .shield-badge {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 7px 10px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-    .tabs {
-      display: flex;
-      background: #060913;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 4px;
-      margin-bottom: 16px;
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 9px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .tab-btn.active { background: var(--accent); color: #fff; }
-    .form-group { margin-bottom: 13px; }
-    .form-group label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 5px; }
-    .form-group input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #060913;
-      color: var(--text-main);
-      font-size: 0.95rem;
-      outline: none;
-      font-family: inherit;
-    }
-    .form-group input:focus { border-color: var(--accent); }
-    .form-group input:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    /* Password View/Hide Wrapper */
-    .pwd-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .pwd-wrap input {
-      padding-right: 68px;
-    }
-    .toggle-pwd-btn {
-      position: absolute;
-      right: 8px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #93c5fd;
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .toggle-pwd-btn:hover { background: #334155; color: #fff; }
-
-    .hp-wrap { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; pointer-events: none; }
-    .captcha-row { display: flex; gap: 8px; align-items: center; }
-    .captcha-q {
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #fde047;
-      font-weight: 700;
-      padding: 10px 12px;
-      border-radius: 8px;
-      white-space: nowrap;
-      font-size: 0.95rem;
-      user-select: none;
-    }
-    .refresh-captcha {
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #93c5fd;
-      padding: 10px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .auth-submit {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 6px;
-      background: linear-gradient(135deg, #16a34a, #15803d);
-      color: #fff;
-      font-family: inherit;
-    }
-    .auth-submit:disabled { background: #334155; cursor: not-allowed; }
-    .link-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 10px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-    .text-link {
-      background: none;
-      border: none;
-      color: #60a5fa;
-      font-size: 0.84rem;
-      cursor: pointer;
-      text-decoration: underline;
-      font-family: inherit;
-    }
-    .msg {
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      line-height: 1.45;
+    /* ==================== TOP MEMBER SESSION BAR (VISIBLE AFTER LOGIN) ==================== */
+    #memberSessionBar {
       display: none;
-    }
-    .msg.error { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
-    .msg.success { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #86efac; }
-    .msg.warn { display: block; background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; color: #fde68a; }
-
-    /* ==================== PROTECTED WEBSITE DASHBOARD ==================== */
-    #dashboardSection { display: none; }
-
-    /* Session Bar */
-    .session-bar {
-      background: #0b1222;
-      border-bottom: 1px solid #1e293b;
-      padding: 7px 20px;
+      background: linear-gradient(90deg, #052e16, #0f172a);
+      border-bottom: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 8px 20px;
       font-size: 12.5px;
     }
     .session-inner {
@@ -243,7 +58,7 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .user-pill { color: #93c5fd; font-weight: 600; }
+    .user-pill { color: #86efac; font-weight: 600; }
     .session-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .timer-pill {
       background: rgba(245, 158, 11, 0.15);
@@ -270,7 +85,7 @@
     }
     .mini-btn.logout:hover { background: #ef4444; color: #fff; }
 
-    /* Live Scrolling Ticker */
+    /* ==================== LIVE SCROLLING TICKER ==================== */
     .ticker-wrap {
       width: 100%;
       overflow: hidden;
@@ -322,12 +137,12 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Navbar */
+    /* ==================== NAVBAR ==================== */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(6, 9, 19, 0.9);
+      background: rgba(6, 9, 19, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
       padding: 12px 24px;
@@ -358,23 +173,89 @@
     }
     .brand-green { color: var(--green-bright); }
     .brand-red { color: var(--red); }
-    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 13.5px; font-weight: 500; cursor: pointer; }
     .nav-links a:hover { color: #fff; }
     .lang-btn {
       background: #1e293b;
       color: #fbbf24;
       border: 1px solid #334155;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
       font-size: 12px;
       font-weight: 600;
     }
+    .nav-login-btn {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      border: 1px solid #22c55e;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 0 15px rgba(34, 197, 94, 0.25);
+    }
+    .nav-login-btn:hover { background: #15803d; }
 
     .container { max-width: 1080px; margin: 0 auto; padding: 30px 20px 60px; }
 
-    /* Hero */
+    /* ==================== VIP MEMBER EXCLUSIVE SECTION (UNLOCKS AFTER LOGIN) ==================== */
+    #vipMemberZone {
+      display: none;
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.14), rgba(37, 99, 235, 0.14));
+      border: 1.5px solid rgba(34, 197, 94, 0.55);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 15px 35px rgba(22, 163, 74, 0.15);
+    }
+    .vip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(34, 197, 94, 0.25);
+    }
+    .vip-badge {
+      background: #22c55e;
+      color: #052e16;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .vip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .vip-card {
+      background: rgba(6, 9, 19, 0.75);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .vip-card h4 { margin: 0 0 6px; color: #fff; font-size: 15px; }
+    .vip-card p { margin: 0 0 12px; color: var(--text-muted); font-size: 13px; }
+    .vip-link {
+      display: inline-block;
+      background: #1e293b;
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 7px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .vip-link:hover { background: #16a34a; color: #fff; }
+
+    /* ==================== HERO ==================== */
     .hero {
       text-align: center;
       padding: 48px 24px;
@@ -433,7 +314,7 @@
     }
     .ca-tag { background: rgba(34, 197, 94, 0.15); color: var(--green-bright); padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; }
     .btn-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .btn { text-decoration: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; }
+    .btn { text-decoration: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; border: none; font-family: inherit; }
     .btn-primary { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; border: 1px solid #22c55e; }
     .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
 
@@ -502,7 +383,192 @@
     .social-links a:hover, .policy-links button:hover { color: var(--green-bright); }
     .policy-links { padding-top: 14px; border-top: 1px dashed #1e293b; }
 
-    /* All-in-One Popup Modal */
+    /* ==================== CENTERED LOGIN POPUP MODAL ==================== */
+    .login-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 440px;
+      margin: auto;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      position: relative;
+    }
+    .login-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .login-modal-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .login-modal-brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--green-bright);
+    }
+    .close-login-btn {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .close-login-btn:hover { background: #ef4444; }
+    .shield-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .tabs {
+      display: flex;
+      background: #060913;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 5px; }
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #060913;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .form-group input:focus { border-color: var(--accent); }
+    .form-group input:disabled { opacity: 0.55; cursor: not-allowed; }
+    .pwd-wrap { position: relative; display: flex; align-items: center; }
+    .pwd-wrap input { padding-right: 72px; }
+    .toggle-pwd-btn {
+      position: absolute;
+      right: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #93c5fd;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .toggle-pwd-btn:hover { background: #334155; color: #fff; }
+    .hp-wrap { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; pointer-events: none; }
+    .captcha-row { display: flex; gap: 8px; align-items: center; }
+    .captcha-q {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #fde047;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+    .refresh-captcha {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #93c5fd;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .auth-submit {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      font-family: inherit;
+    }
+    .auth-submit:disabled { background: #334155; cursor: not-allowed; }
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .text-link {
+      background: none;
+      border: none;
+      color: #60a5fa;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+    .msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      display: none;
+    }
+    .msg.error { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
+    .msg.success { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #86efac; }
+    .msg.warn { display: block; background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; color: #fde68a; }
+
+    /* Policy Popup Modal */
     .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(3, 5, 10, 0.85); backdrop-filter: blur(8px); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
     .modal-box { background: #0f1626; border: 1px solid #334155; border-radius: 18px; max-width: 750px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 26px; position: relative; }
     .modal-close { float: right; background: #1e293b; color: #fff; border: 1px solid #475569; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -518,15 +584,250 @@
 </head>
 <body oncontextmenu="return false;">
 
-  <!-- ==================== 1. SECURE MEMBER LOGIN GATE ==================== -->
-  <div id="authSection">
-    <div class="auth-brand">
-      <img src="logo.png" alt="ExtrasalaryDotcom">
-      <span><span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span></span>
+  <!-- ==================== TOP MEMBER SESSION BAR (SHOWS WHEN LOGGED IN) ==================== -->
+  <div id="memberSessionBar">
+    <div class="session-inner">
+      <span id="userEmailDisplay" class="user-pill"></span>
+      <div class="session-controls">
+        <span id="sessionTimerDisplay" class="timer-pill">⏱️ सेशन: 20:00</span>
+        <button id="extendSessionBtn" class="mini-btn" type="button">+20 मिनट</button>
+        <button id="logoutBtn" class="mini-btn logout" type="button">लॉगआउट</button>
+      </div>
     </div>
-    <div class="auth-sub">Official Trading, Education &amp; $EXSL Community Ecosystem</div>
+  </div>
 
+  <!-- ==================== LIVE SCROLLING MARKET TICKER ==================== -->
+  <div class="ticker-wrap">
+    <span class="live-badge">LIVE MARKETS</span>
+    <div class="ticker-track">
+      <div class="ticker-item t-exsl">🚀 $EXSL (ExtrasalaryDotcom) • Fair Launch Soon</div>
+      <div class="ticker-item">BTC/USD: <span id="btc-price">Loading...</span></div>
+      <div class="ticker-item">BNB/USD: <span id="bnb-price">Loading...</span></div>
+      <div class="ticker-item">ETH/USD: <span id="eth-price">Loading...</span></div>
+      <div class="ticker-item">SOL/USD: <span id="sol-price">Loading...</span></div>
+      <div class="ticker-item">📊 Daily SMC &amp; Price Action Live @ 5:00 PM IST</div>
+      <div class="ticker-item t-exsl">🚀 $EXSL (ExtrasalaryDotcom) • Fair Launch Soon</div>
+      <div class="ticker-item">BTC/USD: <span class="btc-dup">Loading...</span></div>
+      <div class="ticker-item">BNB/USD: <span class="bnb-dup">Loading...</span></div>
+      <div class="ticker-item">ETH/USD: <span class="eth-dup">Loading...</span></div>
+      <div class="ticker-item">SOL/USD: <span class="sol-dup">Loading...</span></div>
+      <div class="ticker-item">📊 Daily SMC &amp; Price Action Live @ 5:00 PM IST</div>
+    </div>
+  </div>
+
+  <!-- ==================== NAVBAR WITH MEMBER LOGIN BUTTON ==================== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <img src="logo.png" alt="ExtrasalaryDotcom Logo" class="nav-logo-img">
+        <span><span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span></span>
+      </a>
+      <div class="nav-links">
+        <a onclick="openPolicy('about')">About</a>
+        <a href="#utility">Utility</a>
+        <a href="#live-news">New Coins &amp; News</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#roadmap">Roadmap</a>
+        <button class="lang-btn" onclick="toggleLang()" id="langToggle">हिंदी में पढ़ें</button>
+        <button id="openLoginNavBtn" class="nav-login-btn" type="button">🔐 Member Login</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN WEBSITE CONTENT (OPENS FIRST) ==================== -->
+  <div class="container">
+
+    <!-- VIP EXCLUSIVE MEMBER DASHBOARD (UNLOCKS ONLY AFTER LOGIN) -->
+    <section id="vipMemberZone">
+      <div class="vip-header">
+        <div>
+          <span class="vip-badge">👑 VIP MEMBER ACCESS UNLOCKED</span>
+          <h2 style="margin:8px 0 2px; font-size:20px; color:#fff;">ExtrasalaryDotcom Member Dashboard</h2>
+          <p style="margin:0; font-size:13px; color:#cbd5e1;">लॉगिन करने के लिए धन्यवाद! नीचे आपके विशेष मेंबर टूल्स, रिवॉर्ड्स और कम्युनिटी एक्सेस सक्रिय हैं:</p>
+        </div>
+      </div>
+      <div class="vip-grid">
+        <div class="vip-card">
+          <h4>🛒 Extrasalary Store VIP Access</h4>
+          <p>The 60-Day Trader Blueprint, The Intelligent 12th Blueprint ई-बुक्स और प्रीमियम कैलकुलेटर टूल्स।</p>
+          <a href="https://extrasalarydotcom.github.io/Extrasalary-store/" target="_blank" rel="noopener" class="vip-link">स्टोर खोलें ↗</a>
+        </div>
+        <div class="vip-card">
+          <h4>📊 Free Trading Calculators &amp; Tools</h4>
+          <p>Indian Options Journal &amp; Calculator, Daily Compounding और 52-Week ETF Dip Screener।</p>
+          <a href="https://www.exsalary.com" target="_blank" rel="noopener" class="vip-link">exsalary.com पर जाएं ↗</a>
+        </div>
+        <div class="vip-card">
+          <h4>🎥 Daily Live SMC &amp; Price Action</h4>
+          <p>YouTube पर रोज़ाना लाइव Gold (XAUUSD), BTC और Forex स्मार्ट मनी कॉन्सेप्ट्स सेशन।</p>
+          <a href="https://www.youtube.com/@extrasalarydotcom" target="_blank" rel="noopener" class="vip-link">YouTube लाइव देखें ↗</a>
+        </div>
+        <div class="vip-card">
+          <h4>💬 Official Telegram &amp; WhatsApp</h4>
+          <p>$EXSL एयरड्रॉप अपडेट्स, चार्ट सेटअप और कम्युनिटी घोषणाओं के लिए सीधे जुड़ें।</p>
+          <a href="https://t.me/extrasalarydotcom_official" target="_blank" rel="noopener" class="vip-link">Telegram ↗</a>
+          <a href="https://whatsapp.com/channel/0029VaA1Tbd8aKvCJoesqD2i" target="_blank" rel="noopener" class="vip-link" style="margin-left:6px;">WhatsApp ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero with Circular Coin Logo -->
+    <section class="hero">
+      <div class="hero-coin-wrap">
+        <img src="logo.png" alt="$EXSL Coin Logo" class="hero-coin-img">
+      </div>
+      <div class="pill"><span class="dot"></span> BNB Smart Chain (BEP-20) • Upcoming Fair Launch</div>
+      <h1><span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span> ($EXSL)</h1>
+      <p class="hero-sub en-text">The official community reward and utility token powering traders, live Price Action &amp; SMC learners, and digital tools across the <strong>exsalary.com</strong> ecosystem.</p>
+      <p class="hero-sub hi-text"><strong>www.exsalary.com</strong> और <strong>@extrasalarydotcom</strong> कम्युनिटी के ट्रेडर्स और लाइव प्राइस एक्शन व SMC लर्नर्स के लिए आधिकारिक रिवॉर्ड और यूटिलिटी टोकन।</p>
+      <div class="ca-box">
+        <span class="ca-tag">CONTRACT (BEP-20)</span>
+        <span>Official Contract Address will be published exclusively here at launch</span>
+      </div>
+      <div class="btn-group">
+        <button id="heroLoginBtn" type="button" class="btn btn-primary">🔐 Member Login / Register</button>
+        <a href="https://www.exsalary.com" target="_blank" rel="noopener" class="btn btn-secondary">Visit exsalary.com ↗</a>
+        <a href="https://extrasalarydotcom.github.io/Extrasalary-store/" target="_blank" rel="noopener" class="btn btn-secondary">Explore Digital Store</a>
+      </div>
+    </section>
+
+    <!-- Metrics -->
+    <div class="metrics">
+      <div class="metric-card"><div class="metric-label">Token Symbol</div><div class="metric-val" style="color:var(--green-bright);">$EXSL</div></div>
+      <div class="metric-card"><div class="metric-label">Total Supply</div><div class="metric-val">100,000,000</div></div>
+      <div class="metric-card"><div class="metric-label">Network</div><div class="metric-val" style="color:#fbbf24;">BNB Chain</div></div>
+      <div class="metric-card"><div class="metric-label">Liquidity Lock</div><div class="metric-val">12 Months</div></div>
+    </div>
+
+    <!-- About -->
+    <h2 class="section-title en-text" id="about">About $EXSL Ecosystem</h2>
+    <h2 class="section-title hi-text">$EXSL इकोसिस्टम क्या है?</h2>
+    <div class="about-card">
+      <p class="en-text" style="margin:0;"><strong>$EXSL</strong> bridges financial education with Web3 community engagement. Built for the <strong>@extrasalarydotcom</strong> community, it rewards active participation during daily Gold, BTC, and Forex live streams while giving holders practical benefits across our trading calculators, eBooks, and swing screeners.</p>
+      <p class="hi-text" style="margin:0;"><strong>$EXSL</strong> ट्रेडिंग शिक्षा और कम्युनिटी को एक साथ जोड़ने वाला यूटिलिटी टोकन है। यह रोज़ाना Gold, BTC और Forex की लाइव स्ट्रीम में भाग लेने वाले सदस्यों को इनाम देने और हमारे डिजिटल टूल्स व ई-बुक्स पर विशेष लाभ देने के लिए बनाया गया है।</p>
+    </div>
+
+    <!-- Utility -->
+    <h2 class="section-title en-text" id="utility">Real Ecosystem Utility</h2>
+    <h2 class="section-title hi-text">$EXSL के असली उपयोग</h2>
+    <div class="grid-2">
+      <div class="feature-card">
+        <div class="icon-box">📊</div>
+        <h3 class="en-text">Live Stream SMC Challenges</h3><h3 class="hi-text">लाइव स्ट्रीम SMC चैलेंज</h3>
+        <p class="en-text">Win direct $EXSL wallet rewards by participating in daily Simple Price Action &amp; SMC chart quizzes on YouTube.</p>
+        <p class="hi-text">YouTube पर रोज़ाना की लाइव स्ट्रीम में सही चार्ट एनालिसिस और क्विज़ जीतकर सीधे वॉलेट में $EXSL पाएँ।</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-box">🛒</div>
+        <h3 class="en-text">Extrasalary Store Discounts</h3><h3 class="hi-text">Extrasalary Store पर छूट</h3>
+        <p class="en-text">Verified token holders unlock VIP discounts on trading blueprints, journals, and automated ETF screeners.</p>
+        <p class="hi-text">टोकन होल्डर्स को हमारी ई-बुक्स, ट्रेडिंग जर्नल और ETF स्क्रीनर्स पर विशेष VIP डिस्काउंट मिलेगा।</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-box">🎓</div>
+        <h3 class="en-text">Learn &amp; Earn Quizzes</h3><h3 class="hi-text">लर्न एंड अर्न क्विज़</h3>
+        <p class="en-text">Complete candlestick pattern and risk-management quizzes on www.exsalary.com for weekly community drops.</p>
+        <p class="hi-text">वेबसाइट पर कैंडलस्टिक पैटर्न क्विज़ पूरा करने वाले पाठकों को साप्ताहिक टोकन रिवॉर्ड।</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-box">🏆</div>
+        <h3 class="en-text">Trader Leaderboard</h3><h3 class="hi-text">कम्युनिटी लीडरबोर्ड</h3>
+        <p class="en-text">Monthly bonus allocations for top contributors sharing disciplined setups on Telegram and X.</p>
+        <p class="hi-text">टेलीग्राम और X (@extrasalarydotcom) पर सक्रिय सदस्यों के लिए हर महीने विशेष बोनस।</p>
+      </div>
+    </div>
+
+    <!-- Live New Coin Launches & Binance News -->
+    <h2 class="section-title en-text" id="live-news">Live New Coin Launches &amp; Exchange News</h2>
+    <h2 class="section-title hi-text">नए कॉइन लॉन्च और बाइनेंस क्रिप्टो न्यूज़</h2>
+    <div class="news-hub">
+      <div class="hub-panel">
+        <div class="hub-header"><h3>🔥 Trending &amp; Hot Coins</h3><span class="bnb-pill">LIVE RADAR</span></div>
+        <div id="trending-coins-list"><p style="color:var(--text-muted);font-size:13px;">Loading live market movers...</p></div>
+        <div class="binance-btn"><a href="https://www.binance.com/en/markets/newListing" target="_blank" rel="noopener">Check Official Binance New Listings ↗</a></div>
+      </div>
+      <div class="hub-panel">
+        <div class="hub-header"><h3>📰 Latest Binance &amp; Crypto News</h3><span class="bnb-pill" style="background:rgba(34,197,94,0.15);color:#22c55e;border-color:rgba(34,197,94,0.4);">AUTO-UPDATED</span></div>
+        <div id="crypto-news-list"><p style="color:var(--text-muted);font-size:13px;">Loading latest exchange news...</p></div>
+        <div class="binance-btn"><a href="https://www.binance.com/en/support/announcement/new-cryptocurrency-listing?c=48" target="_blank" rel="noopener">View Binance Listing Announcements ↗</a></div>
+      </div>
+    </div>
+
+    <!-- Tokenomics -->
+    <h2 class="section-title en-text" id="tokenomics">Transparent Tokenomics</h2>
+    <h2 class="section-title hi-text">पारदर्शी टोकनॉमिक्स</h2>
+    <div class="tokenomics-box">
+      <div class="progress-bar"><div class="bar-1"></div><div class="bar-2"></div><div class="bar-3"></div><div class="bar-4"></div></div>
+      <table>
+        <thead><tr><th>Allocation Category</th><th>Share</th><th>Tokens</th><th>Lock / Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot-ind" style="background:#22c55e;"></span>Public Liquidity (PancakeSwap)</td><td><strong>55%</strong></td><td>55,000,000</td><td>Locked for 12 Months</td></tr>
+          <tr><td><span class="dot-ind" style="background:#3b82f6;"></span>Community &amp; Live Giveaways</td><td><strong>20%</strong></td><td>20,000,000</td><td>Live Quizzes &amp; Airdrops</td></tr>
+          <tr><td><span class="dot-ind" style="background:#f59e0b;"></span>Ecosystem &amp; Store Integration</td><td><strong>15%</strong></td><td>15,000,000</td><td>Platform Tools &amp; Discounts</td></tr>
+          <tr><td><span class="dot-ind" style="background:#ef4444;"></span>Founder &amp; Development</td><td><strong>10%</strong></td><td>10,000,000</td><td>12-Month Gradual Vesting</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Roadmap -->
+    <h2 class="section-title en-text" id="roadmap">Launch Roadmap</h2>
+    <h2 class="section-title hi-text">लॉन्च रोडमैप</h2>
+    <div class="roadmap-grid">
+      <div class="phase-card">
+        <div class="phase-tag">Phase 01 • Current</div><h3>Foundation &amp; Community</h3>
+        <ul><li>Official Web3 portal live on GitHub Pages</li><li>Community announcement on YouTube, X &amp; Telegram</li><li>BEP-20 smart contract deployment &amp; verification</li></ul>
+      </div>
+      <div class="phase-card" style="border-top-color:#3b82f6;">
+        <div class="phase-tag" style="color:#60a5fa;">Phase 02 • Launch</div><h3>Fair Launch &amp; Liquidity Lock</h3>
+        <ul><li>PancakeSwap liquidity pool creation</li><li>12-month LP lock proof published publicly</li><li>BscScan &amp; DexScreener profile verification</li></ul>
+      </div>
+      <div class="phase-card" style="border-top-color:#f59e0b;">
+        <div class="phase-tag" style="color:#fbbf24;">Phase 03 • Utility</div><h3>Live Rewards &amp; Store Access</h3>
+        <ul><li>Daily $EXSL giveaways on SMC live streams</li><li>Extrasalary Store holder discount activation</li><li>Learn &amp; Earn quizzes on exsalary.com</li></ul>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      <span class="en-text"><strong>Notice:</strong> $EXSL is strictly a community reward, educational, and utility token for the <em>ExtrasalaryDotcom</em> ecosystem—not a financial investment or security. Read our full <a onclick="openPolicy('disclaimer')" style="color:#fff;text-decoration:underline;cursor:pointer;">Risk Disclaimer</a> and <a onclick="openPolicy('terms')" style="color:#fff;text-decoration:underline;cursor:pointer;">Terms &amp; Conditions</a> before participating.</span>
+      <span class="hi-text"><strong>सूचना:</strong> $EXSL केवल <em>ExtrasalaryDotcom</em> कम्युनिटी के शिक्षा, मनोरंजन और यूटिलिटी रिवॉर्ड के लिए है—यह कोई निवेश योजना नहीं है। कृपया भाग लेने से पहले <a onclick="openPolicy('disclaimer')" style="color:#fff;text-decoration:underline;cursor:pointer;">Risk Disclaimer</a> और <a onclick="openPolicy('terms')" style="color:#fff;text-decoration:underline;cursor:pointer;">Terms &amp; Conditions</a> पढ़ें।</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-brand">
+        <img src="logo.png" alt="ExtrasalaryDotcom">
+        <span>© 2026 <strong>ExtrasalaryDotcom</strong> • Official Handle: <strong>@extrasalarydotcom</strong></span>
+      </div>
+      <div class="social-links">
+        <a href="https://www.exsalary.com" target="_blank" rel="noopener">Website</a>
+        <a href="https://www.youtube.com/@extrasalarydotcom" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://x.com/extrasalarydotcom" target="_blank" rel="noopener">X (Twitter)</a>
+        <a href="https://t.me/extrasalarydotcom_official" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://whatsapp.com/channel/0029VaA1Tbd8aKvCJoesqD2i" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.facebook.com/ExtrasalaryDotcomIn/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/extrasalarydotcom" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="policy-links">
+        <button onclick="openPolicy('about')"><span class="en-text">About Us</span><span class="hi-text">हमारे बारे में</span></button> •
+        <button onclick="openPolicy('privacy')"><span class="en-text">Privacy Policy</span><span class="hi-text">गोपनीयता नीति</span></button> •
+        <button onclick="openPolicy('terms')"><span class="en-text">Terms &amp; Conditions</span><span class="hi-text">नियम एवं शर्तें</span></button> •
+        <button onclick="openPolicy('disclaimer')"><span class="en-text">Risk Disclaimer</span><span class="hi-text">जोखिम अस्वीकरण</span></button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== CENTERED SECURE LOGIN POPUP MODAL ==================== -->
+  <div id="loginModal" class="login-modal-overlay">
     <div class="auth-card">
+      <div class="login-modal-top">
+        <div class="login-modal-brand">
+          <img src="logo.png" alt="ExtrasalaryDotcom">
+          <span><span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span></span>
+        </div>
+        <button type="button" id="closeLoginModalBtn" class="close-login-btn" title="बंद करें">✕</button>
+      </div>
+
       <div class="shield-badge">🛡️ Full Security Shield &amp; Multi-Device Access Active</div>
 
       <div class="tabs">
@@ -576,214 +877,15 @@
     </div>
   </div>
 
-  <!-- ==================== 2. PROTECTED $EXSL WEBSITE PORTAL ==================== -->
-  <div id="dashboardSection">
-    <!-- Top Security Session Bar -->
-    <div class="session-bar">
-      <div class="session-inner">
-        <span id="userEmailDisplay" class="user-pill"></span>
-        <div class="session-controls">
-          <span id="sessionTimerDisplay" class="timer-pill">⏱️ सेशन: 20:00</span>
-          <button id="extendSessionBtn" class="mini-btn" type="button">+20 मिनट</button>
-          <button id="logoutBtn" class="mini-btn logout" type="button">लॉगआउट</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Live Scrolling Market Ticker -->
-    <div class="ticker-wrap">
-      <span class="live-badge">LIVE MARKETS</span>
-      <div class="ticker-track">
-        <div class="ticker-item t-exsl">🚀 $EXSL (ExtrasalaryDotcom) • Fair Launch Soon</div>
-        <div class="ticker-item">BTC/USD: <span id="btc-price">Loading...</span></div>
-        <div class="ticker-item">BNB/USD: <span id="bnb-price">Loading...</span></div>
-        <div class="ticker-item">ETH/USD: <span id="eth-price">Loading...</span></div>
-        <div class="ticker-item">SOL/USD: <span id="sol-price">Loading...</span></div>
-        <div class="ticker-item">📊 Daily SMC &amp; Price Action Live @ 5:00 PM IST</div>
-        <div class="ticker-item t-exsl">🚀 $EXSL (ExtrasalaryDotcom) • Fair Launch Soon</div>
-        <div class="ticker-item">BTC/USD: <span class="btc-dup">Loading...</span></div>
-        <div class="ticker-item">BNB/USD: <span class="bnb-dup">Loading...</span></div>
-        <div class="ticker-item">ETH/USD: <span class="eth-dup">Loading...</span></div>
-        <div class="ticker-item">SOL/USD: <span class="sol-dup">Loading...</span></div>
-        <div class="ticker-item">📊 Daily SMC &amp; Price Action Live @ 5:00 PM IST</div>
-      </div>
-    </div>
-
-    <!-- Navbar with Logo -->
-    <nav class="navbar">
-      <div class="nav-inner">
-        <a href="#" class="logo">
-          <img src="logo.png" alt="ExtrasalaryDotcom Logo" class="nav-logo-img">
-          <span><span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span></span>
-        </a>
-        <div class="nav-links">
-          <a onclick="openPolicy('about')">About</a>
-          <a href="#utility">Utility</a>
-          <a href="#live-news">New Coins &amp; News</a>
-          <a href="#tokenomics">Tokenomics</a>
-          <a href="#roadmap">Roadmap</a>
-          <button class="lang-btn" onclick="toggleLang()" id="langToggle">हिंदी में पढ़ें</button>
-        </div>
-      </div>
-    </nav>
-
-    <div class="container">
-      <!-- Hero with Circular Coin Logo -->
-      <section class="hero">
-        <div class="hero-coin-wrap">
-          <img src="logo.png" alt="$EXSL Coin Logo" class="hero-coin-img">
-        </div>
-        <div class="pill"><span class="dot"></span> BNB Smart Chain (BEP-20) • Upcoming Fair Launch</div>
-        <h1><span class="brand-green">Extrasalary</span><span class="brand-red">Dotcom</span> ($EXSL)</h1>
-        <p class="hero-sub en-text">The official community reward and utility token powering traders, live Price Action &amp; SMC learners, and digital tools across the <strong>exsalary.com</strong> ecosystem.</p>
-        <p class="hero-sub hi-text"><strong>www.exsalary.com</strong> और <strong>@extrasalarydotcom</strong> कम्युनिटी के ट्रेडर्स और लाइव प्राइस एक्शन व SMC लर्नर्स के लिए आधिकारिक रिवॉर्ड और यूटिलिटी टोकन।</p>
-        <div class="ca-box">
-          <span class="ca-tag">CONTRACT (BEP-20)</span>
-          <span>Official Contract Address will be published exclusively here at launch</span>
-        </div>
-        <div class="btn-group">
-          <a href="https://www.exsalary.com" target="_blank" rel="noopener" class="btn btn-primary">Visit exsalary.com ↗</a>
-          <a href="https://extrasalarydotcom.github.io/Extrasalary-store/" target="_blank" rel="noopener" class="btn btn-secondary">E Digital Store</a>
-           <a href="https://extrsalarydotcom.github.io/Extrasalary-store/" target="_blank" rel="noopener" class="btn btn-secondary">Explore Digital Store</a>
-        </div>
-      </section>
-
-      <!-- Metrics -->
-      <div class="metrics">
-        <div class="metric-card"><div class="metric-label">Token Symbol</div><div class="metric-val" style="color:var(--green-bright);">$EXSL</div></div>
-        <div class="metric-card"><div class="metric-label">Total Supply</div><div class="metric-val">100,000,000</div></div>
-        <div class="metric-card"><div class="metric-label">Network</div><div class="metric-val" style="color:#fbbf24;">BNB Chain</div></div>
-        <div class="metric-card"><div class="metric-label">Liquidity Lock</div><div class="metric-val">12 Months</div></div>
-      </div>
-
-      <!-- About -->
-      <h2 class="section-title en-text" id="about">About $EXSL Ecosystem</h2>
-      <h2 class="section-title hi-text">$EXSL इकोसिस्टम क्या है?</h2>
-      <div class="about-card">
-        <p class="en-text" style="margin:0;"><strong>$EXSL</strong> bridges financial education with Web3 community engagement. Built for the <strong>@extrasalarydotcom</strong> community, it rewards active participation during daily Gold, BTC, and Forex live streams while giving holders practical benefits across our trading calculators, eBooks, and swing screeners.</p>
-        <p class="hi-text" style="margin:0;"><strong>$EXSL</strong> ट्रेडिंग शिक्षा और कम्युनिटी को एक साथ जोड़ने वाला यूटिलिटी टोकन है। यह रोज़ाना Gold, BTC और Forex की लाइव स्ट्रीम में भाग लेने वाले सदस्यों को इनाम देने और हमारे डिजिटल टूल्स व ई-बुक्स पर विशेष लाभ देने के लिए बनाया गया है।</p>
-      </div>
-
-      <!-- Utility -->
-      <h2 class="section-title en-text" id="utility">Real Ecosystem Utility</h2>
-      <h2 class="section-title hi-text">$EXSL के असली उपयोग</h2>
-      <div class="grid-2">
-        <div class="feature-card">
-          <div class="icon-box">📊</div>
-          <h3 class="en-text">Live Stream SMC Challenges</h3><h3 class="hi-text">लाइव स्ट्रीम SMC चैलेंज</h3>
-          <p class="en-text">Win direct $EXSL wallet rewards by participating in daily Simple Price Action &amp; SMC chart quizzes on YouTube.</p>
-          <p class="hi-text">YouTube पर रोज़ाना की लाइव स्ट्रीम में सही चार्ट एनालिसिस और क्विज़ जीतकर सीधे वॉलेट में $EXSL पाएँ।</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon-box">🛒</div>
-          <h3 class="en-text">Extrasalary Store Discounts</h3><h3 class="hi-text">Extrasalary Store पर छूट</h3>
-          <p class="en-text">Verified token holders unlock VIP discounts on trading blueprints, journals, and automated ETF screeners.</p>
-          <p class="hi-text">टोकन होल्डर्स को हमारी ई-बुक्स, ट्रेडिंग जर्नल और ETF स्क्रीनर्स पर विशेष VIP डिस्काउंट मिलेगा।</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon-box">🎓</div>
-          <h3 class="en-text">Learn &amp; Earn Quizzes</h3><h3 class="hi-text">लर्न एंड अर्न क्विज़</h3>
-          <p class="en-text">Complete candlestick pattern and risk-management quizzes on www.exsalary.com for weekly community drops.</p>
-          <p class="hi-text">वेबसाइट पर कैंडलस्टिक पैटर्न क्विज़ पूरा करने वाले पाठकों को साप्ताहिक टोकन रिवॉर्ड।</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon-box">🏆</div>
-          <h3 class="en-text">Trader Leaderboard</h3><h3 class="hi-text">कम्युनिटी लीडरबोर्ड</h3>
-          <p class="en-text">Monthly bonus allocations for top contributors sharing disciplined setups on Telegram and X.</p>
-          <p class="hi-text">टेलीग्राम और X (@extrasalarydotcom) पर सक्रिय सदस्यों के लिए हर महीने विशेष बोनस।</p>
-        </div>
-      </div>
-
-      <!-- Live New Coin Launches & Binance News -->
-      <h2 class="section-title en-text" id="live-news">Live New Coin Launches &amp; Exchange News</h2>
-      <h2 class="section-title hi-text">नए कॉइन लॉन्च और बाइनेंस क्रिप्टो न्यूज़</h2>
-      <div class="news-hub">
-        <div class="hub-panel">
-          <div class="hub-header"><h3>🔥 Trending &amp; Hot Coins</h3><span class="bnb-pill">LIVE RADAR</span></div>
-          <div id="trending-coins-list"><p style="color:var(--text-muted);font-size:13px;">Loading live market movers...</p></div>
-          <div class="binance-btn"><a href="https://www.binance.com/en/markets/newListing" target="_blank" rel="noopener">Check Official Binance New Listings ↗</a></div>
-        </div>
-        <div class="hub-panel">
-          <div class="hub-header"><h3>📰 Latest Binance &amp; Crypto News</h3><span class="bnb-pill" style="background:rgba(34,197,94,0.15);color:#22c55e;border-color:rgba(34,197,94,0.4);">AUTO-UPDATED</span></div>
-          <div id="crypto-news-list"><p style="color:var(--text-muted);font-size:13px;">Loading latest exchange news...</p></div>
-          <div class="binance-btn"><a href="https://www.binance.com/en/support/announcement/new-cryptocurrency-listing?c=48" target="_blank" rel="noopener">View Binance Listing Announcements ↗</a></div>
-        </div>
-      </div>
-
-      <!-- Tokenomics -->
-      <h2 class="section-title en-text" id="tokenomics">Transparent Tokenomics</h2>
-      <h2 class="section-title hi-text">पारदर्शी टोकनॉमिक्स</h2>
-      <div class="tokenomics-box">
-        <div class="progress-bar"><div class="bar-1"></div><div class="bar-2"></div><div class="bar-3"></div><div class="bar-4"></div></div>
-        <table>
-          <thead><tr><th>Allocation Category</th><th>Share</th><th>Tokens</th><th>Lock / Purpose</th></tr></thead>
-          <tbody>
-            <tr><td><span class="dot-ind" style="background:#22c55e;"></span>Public Liquidity (PancakeSwap)</td><td><strong>55%</strong></td><td>55,000,000</td><td>Locked for 12 Months</td></tr>
-            <tr><td><span class="dot-ind" style="background:#3b82f6;"></span>Community &amp; Live Giveaways</td><td><strong>20%</strong></td><td>20,000,000</td><td>Live Quizzes &amp; Airdrops</td></tr>
-            <tr><td><span class="dot-ind" style="background:#f59e0b;"></span>Ecosystem &amp; Store Integration</td><td><strong>15%</strong></td><td>15,000,000</td><td>Platform Tools &amp; Discounts</td></tr>
-            <tr><td><span class="dot-ind" style="background:#ef4444;"></span>Founder &amp; Development</td><td><strong>10%</strong></td><td>10,000,000</td><td>12-Month Gradual Vesting</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Roadmap -->
-      <h2 class="section-title en-text" id="roadmap">Launch Roadmap</h2>
-      <h2 class="section-title hi-text">लॉन्च रोडमैप</h2>
-      <div class="roadmap-grid">
-        <div class="phase-card">
-          <div class="phase-tag">Phase 01 • Current</div><h3>Foundation &amp; Community</h3>
-          <ul><li>Official Web3 portal live on GitHub Pages</li><li>Community announcement on YouTube, X &amp; Telegram</li><li>BEP-20 smart contract deployment &amp; verification</li></ul>
-        </div>
-        <div class="phase-card" style="border-top-color:#3b82f6;">
-          <div class="phase-tag" style="color:#60a5fa;">Phase 02 • Launch</div><h3>Fair Launch &amp; Liquidity Lock</h3>
-          <ul><li>PancakeSwap liquidity pool creation</li><li>12-month LP lock proof published publicly</li><li>BscScan &amp; DexScreener profile verification</li></ul>
-        </div>
-        <div class="phase-card" style="border-top-color:#f59e0b;">
-          <div class="phase-tag" style="color:#fbbf24;">Phase 03 • Utility</div><h3>Live Rewards &amp; Store Access</h3>
-          <ul><li>Daily $EXSL giveaways on SMC live streams</li><li>Extrasalary Store holder discount activation</li><li>Learn &amp; Earn quizzes on exsalary.com</li></ul>
-        </div>
-      </div>
-
-      <!-- Disclaimer -->
-      <div class="disclaimer">
-        <span class="en-text"><strong>Notice:</strong> $EXSL is strictly a community reward, educational, and utility token for the <em>ExtrasalaryDotcom</em> ecosystem—not a financial investment or security. Read our full <a onclick="openPolicy('disclaimer')" style="color:#fff;text-decoration:underline;cursor:pointer;">Risk Disclaimer</a> and <a onclick="openPolicy('terms')" style="color:#fff;text-decoration:underline;cursor:pointer;">Terms &amp; Conditions</a> before participating.</span>
-        <span class="hi-text"><strong>सूचना:</strong> $EXSL केवल <em>ExtrasalaryDotcom</em> कम्युनिटी के शिक्षा, मनोरंजन और यूटिलिटी रिवॉर्ड के लिए है—यह कोई निवेश योजना नहीं है। कृपया भाग लेने से पहले <a onclick="openPolicy('disclaimer')" style="color:#fff;text-decoration:underline;cursor:pointer;">Risk Disclaimer</a> और <a onclick="openPolicy('terms')" style="color:#fff;text-decoration:underline;cursor:pointer;">Terms &amp; Conditions</a> पढ़ें।</span>
-      </div>
-
-      <!-- Footer -->
-      <footer>
-        <div class="footer-brand">
-          <img src="logo.png" alt="ExtrasalaryDotcom">
-          <span>© 2026 <strong>ExtrasalaryDotcom</strong> • Official Handle: <strong>@extrasalarydotcom</strong></span>
-        </div>
-        <div class="social-links">
-          <a href="https://www.exsalary.com" target="_blank" rel="noopener">Website</a>
-          <a href="https://www.youtube.com/@extrasalarydotcom" target="_blank" rel="noopener">YouTube</a>
-          <a href="https://x.com/extrasalarydotcom" target="_blank" rel="noopener">X (Twitter)</a>
-          <a href="https://t.me/extrasalarydotcom_official" target="_blank" rel="noopener">Telegram</a>
-          <a href="https://whatsapp.com/channel/0029VaA1Tbd8aKvCJoesqD2i" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://www.facebook.com/ExtrasalaryDotcomIn/" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://www.instagram.com/extrasalarydotcom" target="_blank" rel="noopener">Instagram</a>
-        </div>
-        <div class="policy-links">
-          <button onclick="openPolicy('about')">About Us</button> •
-          <button onclick="openPolicy('privacy')">Privacy Policy</button> •
-          <button onclick="openPolicy('terms')">Terms &amp; Conditions</button> •
-          <button onclick="openPolicy('disclaimer')">Risk Disclaimer</button>
-        </div>
-      </footer>
-    </div>
-  </div>
-
-  <!-- All-in-One Modal -->
+  <!-- All-in-One Bilingual Policy Modal (English + Hindi) -->
   <div class="modal-overlay" id="policyModal" onclick="if(event.target===this) closePolicy()">
     <div class="modal-box">
-      <button class="modal-close" onclick="closePolicy()">✕ Close</button>
+      <button class="modal-close" onclick="closePolicy()"><span class="en-text">✕ Close</span><span class="hi-text">✕ बंद करें</span></button>
       <div class="modal-tabs">
-        <button class="m-tab" id="tab-about" onclick="openPolicy('about')">About Us</button>
-        <button class="m-tab" id="tab-privacy" onclick="openPolicy('privacy')">Privacy Policy</button>
-        <button class="m-tab" id="tab-terms" onclick="openPolicy('terms')">Terms &amp; Conditions</button>
-        <button class="m-tab" id="tab-disclaimer" onclick="openPolicy('disclaimer')">Risk Disclaimer</button>
+        <button class="m-tab" id="tab-about" onclick="openPolicy('about')"><span class="en-text">About Us</span><span class="hi-text">हमारे बारे में</span></button>
+        <button class="m-tab" id="tab-privacy" onclick="openPolicy('privacy')"><span class="en-text">Privacy Policy</span><span class="hi-text">गोपनीयता नीति</span></button>
+        <button class="m-tab" id="tab-terms" onclick="openPolicy('terms')"><span class="en-text">Terms &amp; Conditions</span><span class="hi-text">नियम एवं शर्तें</span></button>
+        <button class="m-tab" id="tab-disclaimer" onclick="openPolicy('disclaimer')"><span class="en-text">Risk Disclaimer</span><span class="hi-text">जोखिम अस्वीकरण</span></button>
       </div>
       <div class="modal-content" id="modalBody"></div>
     </div>
@@ -791,7 +893,6 @@
 
   <!-- Non-Module UI Scripts + Anti-Inspect Protection -->
   <script>
-    // Block View Source, Inspect Element & Save shortcuts (while allowing Paste in inputs)
     document.addEventListener('keydown', function(e) {
       if (
         e.key === 'F12' ||
@@ -804,25 +905,47 @@
     });
 
     let isHindi = false;
-    function toggleLang() {
-      isHindi = !isHindi;
+    let currentPolicyType = 'about';
+
+    function applyLanguageVisibility() {
       document.querySelectorAll('.en-text').forEach(el => el.style.display = isHindi ? 'none' : '');
-      document.querySelectorAll('.hi-text').forEach(el => el.style.display = isHindi ? 'block' : 'none');
+      document.querySelectorAll('.hi-text').forEach(el => el.style.display = isHindi ? 'inline-block' : 'none');
+      // Block-level elements in Hindi
+      document.querySelectorAll('p.hi-text, h2.hi-text, h3.hi-text, div.hi-text').forEach(el => {
+        el.style.display = isHindi ? 'block' : 'none';
+      });
       document.getElementById('langToggle').innerText = isHindi ? 'Read in English' : 'हिंदी में पढ़ें';
+      if (document.getElementById('policyModal').style.display === 'flex') {
+        document.getElementById('modalBody').innerHTML = isHindi ? policyDataHi[currentPolicyType] : policyDataEn[currentPolicyType];
+      }
     }
 
-    const policyData = {
+    function toggleLang() {
+      isHindi = !isHindi;
+      applyLanguageVisibility();
+    }
+
+    const policyDataEn = {
       about: `<h2>About <span style="color:#22c55e;">Extrasalary</span><span style="color:#ef4444;">Dotcom</span> ($EXSL)</h2><p><strong>ExtrasalaryDotcom</strong> (<strong>www.exsalary.com</strong> and <strong>@extrasalarydotcom</strong>) is an independent financial education, market analysis, and digital tools initiative built to help learners understand price action, Smart Money Concepts (SMC), and disciplined risk management.</p><h3>Our Mission</h3><p>We reward active learners for consistency and skill growth through daily live streams, free online financial calculators, and structured educational guides.</p><h3>Why $EXSL Was Created</h3><ul><li><strong>Live Stream Rewards:</strong> Direct rewards for daily Price Action &amp; SMC chart challenges.</li><li><strong>Ecosystem Utility:</strong> VIP discounts on eBooks, journals, and ETF swing screeners at Extrasalary Store.</li><li><strong>Transparency:</strong> Deployed on BNB Smart Chain (BEP-20) with defined tokenomics and locked liquidity.</li></ul>`,
       privacy: `<h2>Privacy Policy</h2><p><strong>Last Updated:</strong> December 2026</p><p>At <strong>ExtrasalaryDotcom ($EXSL)</strong>, we respect your privacy. This portal uses Firebase Authentication for secure member access.</p><h3>1. No Seed Phrase or Private Key Collection</h3><p>We <strong>never</strong> request or store wallet seed phrases or private keys. Never share your 12-word recovery phrase with anyone.</p><h3>2. Public Blockchain &amp; Third-Party APIs</h3><p>Blockchain transactions on BscScan are public. Live prices and news are fetched from CoinGecko and CryptoCompare public APIs.</p>`,
       terms: `<h2>Terms &amp; Conditions</h2><p><strong>Last Updated:</strong> December 2026</p><p>By accessing this portal or interacting with <strong>$EXSL</strong> on BNB Smart Chain (BEP-20), you agree to these terms:</p><h3>1. Utility &amp; Community Purpose Only</h3><p>$EXSL is strictly a community reward, educational engagement, and utility token for <strong>ExtrasalaryDotcom</strong>—not equity, shares, or a financial claim in any business.</p><h3>2. Eligibility &amp; Anti-Scam Notice</h3><p>You confirm you are at least 18 years old and legally permitted to use blockchain tokens in your jurisdiction. Official team members never DM first asking for funds or seed phrases.</p>`,
       disclaimer: `<h2>Risk Disclaimer</h2><p><strong>Last Updated:</strong> December 2026</p><p style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.4);padding:12px;border-radius:8px;color:#fca5a5;"><strong>High-Risk Warning:</strong> Digital tokens involve extreme volatility. Prices can change rapidly, and you could lose the entire value of any tokens acquired.</p><h3>1. No Financial Advice or Profit Guarantee</h3><p>All content on ExtrasalaryDotcom ($EXSL) and www.exsalary.com is strictly educational—not financial, investment, or tax advice, with no guarantee of price appreciation.</p><h3>2. Tax &amp; Legal Responsibility</h3><p>Users are solely responsible for complying with local crypto regulations and applicable taxes (including VDA taxes and TDS).</p>`
     };
 
+    const policyDataHi = {
+      about: `<h2><span style="color:#22c55e;">Extrasalary</span><span style="color:#ef4444;">Dotcom</span> ($EXSL) के बारे में</h2><p><strong>ExtrasalaryDotcom</strong> (<strong>www.exsalary.com</strong> और <strong>@extrasalarydotcom</strong>) एक स्वतंत्र वित्तीय शिक्षा, बाज़ार विश्लेषण और डिजिटल टूल्स पहल है, जिसे लोगों को प्राइस एक्शन, स्मार्ट मनी कॉन्सेप्ट्स (SMC) और अनुशासित जोखिम प्रबंधन सिखाने के लिए बनाया गया है।</p><h3>हमारा मिशन</h3><p>हम रोज़ाना की लाइव स्ट्रीम, मुफ़्त ऑनलाइन वित्तीय कैलकुलेटर और व्यवस्थित शैक्षिक गाइड के माध्यम से सक्रिय शिक्षार्थियों को उनकी निरंतरता और कौशल विकास के लिए पुरस्कृत करते हैं।</p><h3>$EXSL क्यों बनाया गया है</h3><ul><li><strong>लाइव स्ट्रीम रिवॉर्ड्स:</strong> रोज़ाना के प्राइस एक्शन और SMC चार्ट चैलेंज जीतने पर सीधे टोकन इनाम।</li><li><strong>इकोसिस्टम उपयोगिता:</strong> Extrasalary Store पर ई-बुक्स, ट्रेडिंग जर्नल और ETF स्विंग स्क्रीनर्स पर VIP छूट।</li><li><strong>पारदर्शिता:</strong> स्पष्ट टोकनॉमिक्स और लॉक की गई लिक्विडिटी के साथ BNB स्मार्ट चेन (BEP-20) पर आधारित।</li></ul>`,
+      privacy: `<h2>गोपनीयता नीति (Privacy Policy)</h2><p><strong>अंतिम अपडेट:</strong> दिसंबर 2026</p><p><strong>ExtrasalaryDotcom ($EXSL)</strong> में हम आपकी गोपनीयता का पूरा सम्मान करते हैं। यह पोर्टल सुरक्षित सदस्य लॉगिन के लिए Firebase Authentication का उपयोग करता है।</p><h3>1. कोई सीड फ्रेज़ या प्राइवेट की नहीं ली जाती</h3><p>हम <strong>कभी भी</strong> किसी यूज़र का वॉलेट सीड फ्रेज़ या प्राइवेट की नहीं मांगते और न ही सेव करते हैं। अपना 12-शब्दों का रिकवरी फ्रेज़ कभी भी किसी के साथ साझा न करें।</p><h3>2. सार्वजनिक ब्लॉकचेन और थर्ड-पार्टी API</h3><p>BscScan पर होने वाले ब्लॉकचेन लेनदेन सार्वजनिक होते हैं। लाइव कीमतें और समाचार CoinGecko और CryptoCompare की सार्वजनिक API से लिए जाते हैं।</p>`,
+      terms: `<h2>नियम एवं शर्तें (Terms &amp; Conditions)</h2><p><strong>अंतिम अपडेट:</strong> दिसंबर 2026</p><p>इस पोर्टल का उपयोग करने या BNB स्मार्ट चेन (BEP-20) पर <strong>$EXSL</strong> से जुड़ने पर आप निम्नलिखित शर्तों से सहमत होते हैं:</p><h3>1. केवल कम्युनिटी और यूटिलिटी उद्देश्य</h3><p>$EXSL केवल <strong>ExtrasalaryDotcom</strong> के कम्युनिटी रिवॉर्ड, शैक्षिक जुड़ाव और यूटिलिटी लाभ के लिए है—यह किसी व्यवसाय में हिस्सेदारी, शेयर या वित्तीय दावा नहीं है।</p><h3>2. पात्रता और धोखाधड़ी से बचाव</h3><p>आप पुष्टि करते हैं कि आपकी आयु कम से कम 18 वर्ष है और आपके क्षेत्र में ब्लॉकचेन टोकन का उपयोग कानूनी रूप से मान्य है। हमारी आधिकारिक टीम का कोई भी सदस्य कभी भी पहले मैसेज (DM) करके पैसे या सीड फ्रेज़ नहीं मांगता।</p>`,
+      disclaimer: `<h2>जोखिम अस्वीकरण (Risk Disclaimer)</h2><p><strong>अंतिम अपडेट:</strong> दिसंबर 2026</p><p style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.4);padding:12px;border-radius:8px;color:#fca5a5;"><strong>उच्च-जोखिम चेतावनी:</strong> डिजिटल टोकन अत्यधिक उतार-चढ़ाव के अधीन होते हैं। कीमतें तेज़ी से बदल सकती हैं और प्राप्त किए गए टोकन का पूरा मूल्य कम होने का जोखिम रहता है।</p><h3>1. कोई वित्तीय सलाह या मुनाफ़े की गारंटी नहीं</h3><p>ExtrasalaryDotcom ($EXSL) और www.exsalary.com पर उपलब्ध सभी सामग्री केवल शैक्षिक उद्देश्यों के लिए है—यह कोई वित्तीय, निवेश या कर सलाह नहीं है, और न ही कीमत बढ़ने की कोई गारंटी है।</p><h3>2. कर (Tax) और कानूनी ज़िम्मेदारी</h3><p>अपने देश/राज्य के क्रिप्टो नियमों और लागू टैक्स (जैसे VDA टैक्स और TDS) का पालन करने की पूरी ज़िम्मेदारी स्वयं यूज़र की होगी।</p>`
+    };
+
     function openPolicy(type) {
-      document.getElementById('modalBody').innerHTML = policyData[type];
+      currentPolicyType = type;
+      document.getElementById('modalBody').innerHTML = isHindi ? policyDataHi[type] : policyDataEn[type];
       document.querySelectorAll('.m-tab').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + type).classList.add('active');
       document.getElementById('policyModal').style.display = 'flex';
+      applyLanguageVisibility();
     }
     function closePolicy() { document.getElementById('policyModal').style.display = 'none'; }
 
@@ -896,8 +1019,14 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const authSection = document.getElementById("authSection");
-    const dashboardSection = document.getElementById("dashboardSection");
+    // Elements
+    const loginModal = document.getElementById("loginModal");
+    const openLoginNavBtn = document.getElementById("openLoginNavBtn");
+    const heroLoginBtn = document.getElementById("heroLoginBtn");
+    const closeLoginModalBtn = document.getElementById("closeLoginModalBtn");
+    const memberSessionBar = document.getElementById("memberSessionBar");
+    const vipMemberZone = document.getElementById("vipMemberZone");
+
     const loginTab = document.getElementById("loginTab");
     const signupTab = document.getElementById("signupTab");
     const authForm = document.getElementById("authForm");
@@ -918,6 +1047,23 @@
     const userEmailDisplay = document.getElementById("userEmailDisplay");
 
     let isSignupMode = false;
+    let modalOpenTime = Date.now();
+
+    function openLoginModal() {
+      modalOpenTime = Date.now();
+      loginModal.style.display = "flex";
+      updateLockoutUI();
+    }
+    function closeLoginModal() {
+      loginModal.style.display = "none";
+    }
+
+    openLoginNavBtn.addEventListener("click", openLoginModal);
+    heroLoginBtn.addEventListener("click", openLoginModal);
+    closeLoginModalBtn.addEventListener("click", closeLoginModal);
+    loginModal.addEventListener("click", (e) => {
+      if (e.target === loginModal) closeLoginModal();
+    });
 
     // Password View / Hide Toggle
     togglePwdBtn.addEventListener("click", () => {
@@ -931,7 +1077,6 @@
     });
 
     // 4-Layer AI Bot Shield
-    const pageLoadTime = Date.now();
     let humanInteracted = false;
     ["mousemove", "keydown", "touchstart", "pointerdown", "paste"].forEach((evt) => {
       window.addEventListener(evt, () => { humanInteracted = true; }, { once: true, passive: true });
@@ -951,7 +1096,7 @@
     function checkBotShield() {
       if (websiteHp.value.trim() !== "") return "AI Bot Shield (Layer 1): संदिग्ध स्वचालित अनुरोध ब्लॉक किया गया।";
       if (navigator.webdriver === true) return "AI Bot Shield (Layer 2): ऑटोमेटेड ब्राउज़र की अनुमति नहीं है।";
-      if (Date.now() - pageLoadTime < 2000 || !humanInteracted) return "AI Bot Shield (Layer 3): बहुत तेज़ सबमिशन! कृपया सामान्य रूप से फ़ॉर्म भरें।";
+      if (Date.now() - modalOpenTime < 1500 || !humanInteracted) return "AI Bot Shield (Layer 3): बहुत तेज़ सबमिशन! कृपया सामान्य रूप से फ़ॉर्म भरें।";
       if (parseInt(captchaInput.value.trim(), 10) !== captchaAnswer) {
         generateCaptcha();
         return "AI Bot Shield (Layer 4): Math CAPTCHA का उत्तर गलत है। कृपया नया प्रश्न हल करें।";
@@ -1060,6 +1205,7 @@
         if (rem <= 0) {
           stopSessionTimer();
           signOut(auth).then(() => {
+            openLoginModal();
             showMessage("⏱️ सुरक्षा के लिए आपका 20-मिनट का सेशन समाप्त हो गया है। कृपया पुनः लॉगिन करें।", "warn");
           });
         } else {
@@ -1178,17 +1324,21 @@
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        authSection.style.display = "none";
-        dashboardSection.style.display = "block";
-        userEmailDisplay.textContent = "🛡️ सुरक्षित सदस्य: " + user.email;
+        closeLoginModal();
+        memberSessionBar.style.display = "block";
+        vipMemberZone.style.display = "block";
+        openLoginNavBtn.style.display = "none";
+        heroLoginBtn.style.display = "none";
+        userEmailDisplay.textContent = "👑 VIP सदस्य: " + user.email;
         passwordInput.type = "password";
         togglePwdBtn.textContent = "👁️ Show";
         startSessionTimer();
       } else {
         stopSessionTimer();
-        dashboardSection.style.display = "none";
-        authSection.style.display = "flex";
-        updateLockoutUI();
+        memberSessionBar.style.display = "none";
+        vipMemberZone.style.display = "none";
+        openLoginNavBtn.style.display = "inline-block";
+        heroLoginBtn.style.display = "inline-block";
       }
     });
   </script>
