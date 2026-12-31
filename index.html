@@ -201,7 +201,7 @@
 
     .container { max-width: 1080px; margin: 0 auto; padding: 30px 20px 60px; }
 
-    /* ==================== FUTURE LOCK NOTICE (SHOWS ONLY WHEN REQUIRE_LOGIN_LOCK = true) ==================== */
+    /* ==================== FUTURE LOCK NOTICE (ONLY WHEN REQUIRE_LOGIN_LOCK = true) ==================== */
     #futureLockBox {
       display: none;
       text-align: center;
@@ -213,7 +213,7 @@
       max-width: 620px;
     }
 
-    /* ==================== VIP EXCLUSIVE MEMBER SECTION (SHOWS ONLY WHEN REQUIRE_LOGIN_LOCK = true) ==================== */
+    /* ==================== VIP EXCLUSIVE MEMBER SECTION (ONLY WHEN REQUIRE_LOGIN_LOCK = true) ==================== */
     #vipMemberZone {
       display: none;
       background: linear-gradient(135deg, rgba(22, 163, 74, 0.14), rgba(37, 99, 235, 0.14));
@@ -344,15 +344,8 @@
       font-family: inherit;
       transition: all 0.2s ease;
     }
-    .copy-ca-btn:hover {
-      background: #22c55e;
-      color: #052e16;
-    }
-    .copy-ca-btn.copied {
-      background: #22c55e;
-      color: #052e16;
-      border-color: #22c55e;
-    }
+    .copy-ca-btn:hover { background: #22c55e; color: #052e16; }
+    .copy-ca-btn.copied { background: #22c55e; color: #052e16; border-color: #22c55e; }
     .btn-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     .btn { text-decoration: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; border: none; font-family: inherit; }
     .btn-primary { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; border: 1px solid #22c55e; }
